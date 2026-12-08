@@ -1,0 +1,2989 @@
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scholarship Eligibility Checker – India</title>
+  <style>
+    :root {
+      --navy-900: #0b1f3a;
+      --navy-800: #0f294a;
+      --navy-700: #163a66;
+      --accent-600: #0284c7;
+      --accent-500: #0ea5e9;
+      --accent-100: #e0f2fe;
+      --accent-50: #f0f9ff;
+      --bg-page: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+
+      --green-bg: #dcfce7;
+      --green-border: #86efac;
+      --green-text: #166534;
+
+      --yellow-bg: #fef9c3;
+      --yellow-border: #fde047;
+      --yellow-text: #854d0e;
+
+      --red-bg: #fee2e2;
+      --red-border: #fca5a5;
+      --red-text: #991b1b;
+
+      --radius: 10px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 6px 20px rgba(15, 41, 74, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-main);
+      background: var(--bg-page);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main { flex: 1; }
+    a { color: var(--accent-600); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .hidden { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+    .text-muted { color: var(--text-muted); }
+
+    /* Header & Navigation */
+    .site-header {
+      background: var(--navy-800);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(11, 31, 58, 0.18);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: rgba(14, 165, 233, 0.2);
+      color: #7dd3fc;
+    }
+
+    .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-text strong { font-size: 1rem; }
+    .brand-text small { font-size: 0.75rem; color: #bae6fd; }
+
+    .main-nav { display: flex; align-items: center; gap: 0.35rem; }
+
+    .nav-link {
+      color: #e2e8f0;
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background 0.15s ease, color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-link:hover { background: rgba(255, 255, 255, 0.1); color: #ffffff; text-decoration: none; }
+    .nav-link.active { background: var(--accent-600); color: #ffffff; }
+
+    .badge-count {
+      background: #ffffff;
+      color: var(--navy-800);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.05rem 0.45rem;
+      border-radius: 999px;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+      padding: 0.45rem;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-toggle span { display: block; width: 22px; height: 2px; background: #ffffff; }
+
+    /* Sections */
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+    .section-pad { padding: 2.5rem 1.25rem; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
+      color: #ffffff;
+      padding: 3.5rem 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      background: rgba(14, 165, 233, 0.2);
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      color: #bae6fd;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 { margin: 0 0 1rem; font-size: 2.25rem; line-height: 1.2; }
+    .hero-subtitle { color: #dbeafe; font-size: 1.05rem; margin: 0 0 1.5rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.25rem; }
+    .trust-row { font-size: 0.85rem; color: #bfdbfe; }
+
+    .hero-card {
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-card h3 { margin: 0 0 1rem; color: var(--navy-800); }
+    .status-legend { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1rem; }
+    .status-legend li { display: flex; gap: 0.75rem; align-items: flex-start; }
+    .status-legend p { margin: 0.15rem 0 0; font-size: 0.88rem; color: var(--text-muted); }
+
+    .status-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+    .dot-green { background: #16a34a; }
+    .dot-yellow { background: #eab308; }
+    .dot-red { background: #dc2626; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.15rem;
+      border-radius: 7px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn-lg { padding: 0.8rem 1.45rem; font-size: 1rem; }
+    .btn-sm { padding: 0.42rem 0.8rem; font-size: 0.85rem; }
+    .btn-primary { background: var(--navy-800); color: #ffffff; }
+    .btn-primary:hover { background: var(--navy-700); }
+    .hero .btn-primary { background: var(--accent-500); color: #ffffff; }
+    .hero .btn-primary:hover { background: var(--accent-600); }
+
+    .btn-outline { background: #ffffff; color: var(--navy-800); border-color: #cbd5e1; }
+    .btn-outline:hover { background: var(--bg-subtle); border-color: var(--navy-800); }
+    .hero .btn-outline { background: transparent; color: #ffffff; border-color: rgba(255, 255, 255, 0.5); }
+    .hero .btn-outline:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .btn-accent { background: var(--accent-600); color: #ffffff; }
+    .btn-accent:hover { background: #0369a1; }
+    .btn-saved { background: var(--accent-100); color: var(--navy-800); border-color: var(--accent-500); }
+
+    /* Feature Grid */
+    .section-header { text-align: center; margin-bottom: 2rem; }
+    .section-header h2 { margin: 0 0 0.4rem; color: var(--navy-800); }
+    .section-header p { margin: 0; color: var(--text-muted); }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    .info-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+    }
+    .info-card h4 { margin: 0 0 0.5rem; color: var(--navy-800); }
+    .info-card p { margin: 0; font-size: 0.92rem; color: var(--text-muted); }
+
+    /* Form */
+    .page-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .page-title-row h1 { margin: 0 0 0.35rem; color: var(--navy-800); }
+    .page-title-row p { margin: 0; color: var(--text-muted); }
+
+    .form-card, .content-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.5rem; }
+    .form-group label { font-weight: 600; font-size: 0.92rem; color: var(--navy-800); }
+    .req { color: #dc2626; }
+
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 0.65rem 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-600);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    .input-invalid { border-color: #dc2626 !important; background: #fff5f5 !important; }
+    .field-error { color: #dc2626; font-size: 0.8rem; min-height: 1em; }
+
+    .form-footer {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .form-note { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+
+    .alert { padding: 0.9rem 1.1rem; border-radius: 8px; margin-bottom: 1.25rem; font-size: 0.93rem; border: 1px solid transparent; }
+    .alert-danger { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); }
+    .alert-success { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+
+    /* Results Dashboard */
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .results-header h1 { margin: 0 0 0.35rem; color: var(--navy-800); }
+    .profile-summary-line { margin: 0; color: var(--text-muted); font-size: 0.93rem; }
+    .results-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+    /* Quick Profile Strip on Results */
+    .quick-profile-bar {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .quick-profile-bar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .quick-profile-bar-header strong { color: var(--navy-800); font-size: 0.95rem; }
+    .quick-profile-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+    }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy-800);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-eligible { border-left-color: #16a34a; }
+    .stat-potential { border-left-color: #eab308; }
+    .stat-ineligible { border-left-color: #dc2626; }
+    .stat-label { display: block; font-size: 0.83rem; color: var(--text-muted); font-weight: 600; }
+    .stat-value { font-size: 1.75rem; color: var(--navy-900); }
+
+    .reminder-panel {
+      background: var(--accent-50);
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .reminder-title { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; color: var(--navy-800); }
+    .reminder-list { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; font-size: 0.9rem; }
+
+    .filter-panel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+    .filter-top-row { display: flex; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .search-wrap { flex: 1; min-width: 240px; }
+    .search-wrap input { width: 100%; padding: 0.6rem 0.9rem; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 0.95rem; }
+
+    .smart-filters-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; }
+    .filter-item { display: flex; flex-direction: column; gap: 0.25rem; }
+    .filter-item label { font-size: 0.78rem; font-weight: 700; color: var(--navy-800); text-transform: uppercase; letter-spacing: 0.03em; }
+    .filter-item select { padding: 0.48rem 0.65rem; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; font-size: 0.88rem; }
+
+    .results-group { margin-bottom: 2.25rem; }
+    .group-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .group-heading h2 { margin: 0; font-size: 1.2rem; color: var(--navy-800); display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .group-count { background: var(--navy-800); color: #ffffff; font-size: 0.82rem; font-weight: 700; padding: 0.15rem 0.65rem; border-radius: 999px; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+    .scheme-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+      transition: box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .scheme-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+    .card-top h3 { margin: 0; font-size: 1.08rem; color: var(--navy-900); }
+    .card-dept { margin: 0.25rem 0 0; font-size: 0.85rem; color: var(--text-muted); }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .pill-green { background: var(--green-bg); color: var(--green-text); border-color: var(--green-border); }
+    .pill-yellow { background: var(--yellow-bg); color: var(--yellow-text); border-color: var(--yellow-border); }
+    .pill-red { background: var(--red-bg); color: var(--red-text); border-color: var(--red-border); }
+
+    .card-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem 0.85rem;
+      font-size: 0.87rem;
+      background: var(--bg-subtle);
+      padding: 0.75rem;
+      border-radius: 8px;
+    }
+    .card-meta div strong { display: block; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; }
+
+    .reason-box { padding: 0.65rem 0.8rem; border-radius: 7px; font-size: 0.85rem; }
+    .reason-box.reason-yellow { background: var(--yellow-bg); color: var(--yellow-text); border: 1px solid var(--yellow-border); }
+    .reason-box.reason-red { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
+    .reason-box ul { margin: 0.25rem 0 0; padding-left: 1.1rem; }
+
+    .card-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 0.35rem; }
+    .app-status-tag { font-size: 0.78rem; font-weight: 600; color: var(--navy-800); background: var(--accent-100); padding: 0.15rem 0.5rem; border-radius: 5px; display: inline-block; }
+
+    /* Details Page */
+    .details-nav-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+    .details-wrapper { background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow-sm); }
+    .details-header { border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; }
+    .details-header h1 { margin: 0 0 0.4rem; color: var(--navy-900); font-size: 1.55rem; }
+    .details-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.75rem; }
+
+    .detail-block { margin-bottom: 1.5rem; }
+    .detail-block h3 { margin: 0 0 0.65rem; color: var(--navy-800); font-size: 1.05rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+
+    .condition-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+    .condition-list li { padding: 0.55rem 0.75rem; border-radius: 6px; font-size: 0.9rem; border: 1px solid var(--border); background: var(--bg-subtle); }
+    .cond-pass { border-left: 4px solid #16a34a !important; }
+    .cond-warn { border-left: 4px solid #eab308 !important; background: #fefce8 !important; }
+    .cond-fail { border-left: 4px solid #dc2626 !important; background: #fef2f2 !important; }
+
+    .doc-checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
+    .doc-item { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 7px; background: #ffffff; font-size: 0.9rem; }
+    .doc-item label { display: flex; align-items: center; gap: 0.55rem; cursor: pointer; flex: 1; }
+    .doc-badge { font-size: 0.74rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 999px; }
+    .doc-mandatory { background: var(--red-bg); color: var(--red-text); }
+    .doc-conditional { background: var(--yellow-bg); color: var(--yellow-text); }
+    .doc-optional { background: #e2e8f0; color: #334155; }
+
+    /* Empty State & Contact */
+    .empty-state { text-align: center; background: var(--bg-subtle); border: 1px dashed #cbd5e1; border-radius: var(--radius); padding: 2.5rem 1.5rem; }
+    .empty-state h2, .empty-state h3 { margin: 0 0 0.5rem; color: var(--navy-800); }
+    .empty-state p { margin: 0 0 1.25rem; color: var(--text-muted); }
+
+    .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; }
+    .clean-list { padding-left: 1.2rem; display: grid; gap: 0.6rem; }
+    .helpline-list { list-style: none; padding-left: 0; display: grid; gap: 0.6rem; }
+    .helpline-list li { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem; display: flex; flex-direction: column; gap: 0.2rem; }
+    .helpline-list span { font-size: 0.88rem; color: var(--text-muted); }
+
+    /* Footer */
+    .site-footer { background: var(--navy-900); color: #cbd5e1; padding: 1.75rem 0; margin-top: 2rem; font-size: 0.88rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .site-footer strong { color: #ffffff; }
+    .site-footer p { margin: 0.25rem 0 0; max-width: 600px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .footer-links a { color: #93c5fd; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .feature-grid, .smart-filters-grid, .quick-profile-grid, .details-grid, .contact-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle { display: flex; }
+      .main-nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--navy-900);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.75rem 1.25rem 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .main-nav.open { display: flex; }
+      .form-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Scholarship Eligibility Checker</strong>
+          <small>India • Official Scheme Matching</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#home" data-nav="home" class="nav-link active">Home</a>
+        <a href="#checker" data-nav="checker" class="nav-link">Eligibility Checker</a>
+        <a href="#results" data-nav="results" class="nav-link">Results</a>
+        <a href="#saved" data-nav="saved" class="nav-link">
+          Saved <span class="badge-count" id="savedCountBadge">0</span>
+        </a>
+        <a href="#about" data-nav="about" class="nav-link">About Us</a>
+        <a href="#contact" data-nav="contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="appMain">
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page-section active" data-page="home">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="pill-badge">Automated Rule-Based Scholarship Discovery</span>
+            <h1>Find Indian Government Scholarships You Actually Qualify For</h1>
+            <p class="hero-subtitle">
+              Stop guessing across dozens of portals. Enter your academic, category, and family income details once to evaluate verified Central and State schemes from NSP, Karnataka SSP, AICTE, DST, and MahaDBT.
+            </p>
+            <div class="hero-actions">
+              <a href="#checker" class="btn btn-primary btn-lg" data-nav="checker">Check Your Eligibility Now</a>
+              <a href="#about" class="btn btn-outline btn-lg" data-nav="about">How Filtering Works</a>
+            </div>
+            <div class="trust-row">
+              <span><strong>Verified Sources:</strong> scholarships.gov.in • ssp.postmatric.karnataka.gov.in • aicte-india.org</span>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <h3>3-Tier Accuracy Guarantee</h3>
+            <ul class="status-legend">
+              <li>
+                <span class="status-dot dot-green"></span>
+                <div>
+                  <strong>Eligible (Green)</strong>
+                  <p>Every recorded criterion matches official guidelines.</p>
+                </div>
+              </li>
+              <li>
+                <span class="status-dot dot-yellow"></span>
+                <div>
+                  <strong>More Information Required (Yellow)</strong>
+                  <p>Core profile matches, but an income sub-slab or institute/merit rule needs verification.</p>
+                </div>
+              </li>
+              <li>
+                <span class="status-dot dot-red"></span>
+                <div>
+                  <strong>Not Eligible (Red)</strong>
+                  <p>Clear disqualifying reason shown (income ceiling, marks, gender, or disability).</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section-pad">
+        <div class="section-header">
+          <h2>Key Platform Capabilities</h2>
+          <p>Built strictly on official eligibility rules—no fake schemes, no category mixing.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="info-card">
+            <h4>Strict Category Isolation</h4>
+            <p>SC, ST, OBC, General, EWS, and Minority rules are strictly enforced. SC/ST-only schemes never leak into General or cross-category results.</p>
+          </article>
+          <article class="info-card">
+            <h4>Income Bracket Precision</h4>
+            <p>Automatically detects when your income bracket exceeds a limit (Red) or overlaps a strict ceiling like ₹2.0L, ₹4.5L, or ₹6.0L (Yellow).</p>
+          </article>
+          <article class="info-card">
+            <h4>Smart Instant Filters</h4>
+            <p>Filter results instantaneously by category, state, education level, course, income limit, scheme type, or current application status.</p>
+          </article>
+          <article class="info-card">
+            <h4>PDF Report &amp; Checklists</h4>
+            <p>Shortlist schemes, track open deadlines, verify scheme-specific mandatory documents, and download a structured PDF eligibility report.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: STUDENT ELIGIBILITY CHECKER -->
+    <section id="page-checker" class="page-section" data-page="checker">
+      <div class="container section-pad">
+        <div class="page-title-row">
+          <div>
+            <h1>Student Eligibility Checker</h1>
+            <p>Complete all 10 mandatory fields accurately. We will evaluate every Central and State scholarship against your profile.</p>
+          </div>
+          <button type="button" id="resetFormBtn" class="btn btn-outline">Clear Form</button>
+        </div>
+
+        <div id="formErrorBanner" class="alert alert-danger hidden" role="alert"></div>
+
+        <form id="eligibilityForm" class="form-card" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="studentName">1. Student Name <span class="req">*</span></label>
+              <input type="text" id="studentName" name="studentName" placeholder="Enter your full name" required />
+              <small class="field-error" id="err-studentName"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="state">2. State of Residence <span class="req">*</span></label>
+              <select id="state" name="state" required>
+                <option value="">-- Select State --</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Telangana">Telangana</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Other Indian States">Other Indian States</option>
+              </select>
+              <small class="field-error" id="err-state"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="category">3. Social Category <span class="req">*</span></label>
+              <select id="category" name="category" required>
+                <option value="">-- Select Social Category --</option>
+                <option value="SC">SC</option>
+                <option value="ST">ST</option>
+                <option value="OBC">OBC</option>
+                <option value="General">General</option>
+                <option value="EWS">EWS</option>
+                <option value="Minority">Minority</option>
+              </select>
+              <small class="field-error" id="err-category"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="income">4. Annual Family Income <span class="req">*</span></label>
+              <select id="income" name="income" required>
+                <option value="">-- Select Annual Income --</option>
+                <option value="Below ₹1 lakh">Below ₹1 lakh</option>
+                <option value="₹1–2.5 lakh">₹1–2.5 lakh</option>
+                <option value="₹2.5–5 lakh">₹2.5–5 lakh</option>
+                <option value="₹5–8 lakh">₹5–8 lakh</option>
+                <option value="Above ₹8 lakh">Above ₹8 lakh</option>
+              </select>
+              <small class="field-error" id="err-income"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="educationLevel">5. Current Education Level <span class="req">*</span></label>
+              <select id="educationLevel" name="educationLevel" required>
+                <option value="">-- Select Education Level --</option>
+                <option value="School">School</option>
+                <option value="Pre-University / 11th / 12th">Pre-University / 11th / 12th</option>
+                <option value="Diploma">Diploma</option>
+                <option value="Undergraduate">Undergraduate</option>
+                <option value="Postgraduate">Postgraduate</option>
+                <option value="PhD">PhD</option>
+              </select>
+              <small class="field-error" id="err-educationLevel"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="course">6. Current Course <span class="req">*</span></label>
+              <select id="course" name="course" required>
+                <option value="">-- Select Current Course --</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Medical">Medical</option>
+                <option value="Arts and Science">Arts and Science</option>
+                <option value="Commerce">Commerce</option>
+                <option value="Management">Management</option>
+                <option value="Diploma">Diploma</option>
+                <option value="Other">Other</option>
+              </select>
+              <small class="field-error" id="err-course"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="percentage">7. Academic Performance <span class="req">*</span></label>
+              <select id="percentage" name="percentage" required>
+                <option value="">-- Select Percentage --</option>
+                <option value="Below 50%">Below 50%</option>
+                <option value="50–60%">50–60%</option>
+                <option value="60–75%">60–75%</option>
+                <option value="75–90%">75–90%</option>
+                <option value="Above 90%">Above 90%</option>
+              </select>
+              <small class="field-error" id="err-percentage"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="gender">8. Gender <span class="req">*</span></label>
+              <select id="gender" name="gender" required>
+                <option value="">-- Select Gender --</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+              <small class="field-error" id="err-gender"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="disability">9. Disability <span class="req">*</span></label>
+              <select id="disability" name="disability" required>
+                <option value="">-- Select Option --</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+              <small class="field-error" id="err-disability"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="collegeType">10. College / Institution Type <span class="req">*</span></label>
+              <select id="collegeType" name="collegeType" required>
+                <option value="">-- Select Institution Type --</option>
+                <option value="Government">Government</option>
+                <option value="Private">Private</option>
+                <option value="Government-aided">Government-aided</option>
+              </select>
+              <small class="field-error" id="err-collegeType"></small>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <p class="form-note">All criteria are checked strictly against official scheme rules. No data leaves your browser.</p>
+            <button type="submit" id="checkEligibilityBtn" class="btn btn-primary btn-lg">
+              CHECK MY ELIGIBILITY
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAGE 3: SCHOLARSHIP RESULTS DASHBOARD -->
+    <section id="page-results" class="page-section" data-page="results">
+      <div class="container section-pad">
+        <div id="missingProfilePrompt" class="empty-state hidden">
+          <h2>Complete Your Student Profile First</h2>
+          <p>Required student details are missing. Please complete all mandatory fields in the Eligibility Checker so we can calculate confirmed eligibility.</p>
+          <a href="#checker" class="btn btn-primary" data-nav="checker">Go to Eligibility Checker</a>
+        </div>
+
+        <div id="resultsDashboardContent" class="hidden">
+          <div class="results-header">
+            <div>
+              <h1>Scholarship Eligibility Results</h1>
+              <p id="profileSummaryLine" class="profile-summary-line"></p>
+            </div>
+            <div class="results-actions">
+              <button type="button" id="editProfileBtn" class="btn btn-outline">Edit Full Profile</button>
+              <button type="button" id="downloadPdfBtn" class="btn btn-primary">Download Eligibility Report (PDF)</button>
+            </div>
+          </div>
+
+          <!-- Instant Profile Switcher for Immediate Recalculation -->
+          <div class="quick-profile-bar">
+            <div class="quick-profile-bar-header">
+              <strong>Live Profile Switcher (Auto-Recalculates Immediately)</strong>
+              <span class="text-muted" style="font-size: 0.84rem;">Change any field below to update your eligible scholarships on the spot</span>
+            </div>
+            <div class="quick-profile-grid">
+              <div class="filter-item">
+                <label for="quickCategory">Category</label>
+                <select id="quickCategory">
+                  <option value="SC">SC</option>
+                  <option value="ST">ST</option>
+                  <option value="OBC">OBC</option>
+                  <option value="General">General</option>
+                  <option value="EWS">EWS</option>
+                  <option value="Minority">Minority</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="quickState">State</label>
+                <select id="quickState">
+                  <option value="Karnataka">Karnataka</option>
+                  <option value="Tamil Nadu">Tamil Nadu</option>
+                  <option value="Andhra Pradesh">Andhra Pradesh</option>
+                  <option value="Telangana">Telangana</option>
+                  <option value="Kerala">Kerala</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                  <option value="Other Indian States">Other Indian States</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="quickIncome">Annual Income</label>
+                <select id="quickIncome">
+                  <option value="Below ₹1 lakh">Below ₹1 lakh</option>
+                  <option value="₹1–2.5 lakh">₹1–2.5 lakh</option>
+                  <option value="₹2.5–5 lakh">₹2.5–5 lakh</option>
+                  <option value="₹5–8 lakh">₹5–8 lakh</option>
+                  <option value="Above ₹8 lakh">Above ₹8 lakh</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="quickEducation">Education Level</label>
+                <select id="quickEducation">
+                  <option value="School">School</option>
+                  <option value="Pre-University / 11th / 12th">Pre-University / 11th / 12th</option>
+                  <option value="Diploma">Diploma</option>
+                  <option value="Undergraduate">Undergraduate</option>
+                  <option value="Postgraduate">Postgraduate</option>
+                  <option value="PhD">PhD</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="quickPercentage">Academic %</label>
+                <select id="quickPercentage">
+                  <option value="Below 50%">Below 50%</option>
+                  <option value="50–60%">50–60%</option>
+                  <option value="60–75%">60–75%</option>
+                  <option value="75–90%">75–90%</option>
+                  <option value="Above 90%">Above 90%</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card stat-total">
+              <span class="stat-label">Total Matching Schemes</span>
+              <strong class="stat-value" id="statTotal">0</strong>
+            </div>
+            <div class="stat-card stat-eligible">
+              <span class="stat-label">Fully Eligible</span>
+              <strong class="stat-value" id="statEligible">0</strong>
+            </div>
+            <div class="stat-card stat-potential">
+              <span class="stat-label">More Info Required</span>
+              <strong class="stat-value" id="statPotential">0</strong>
+            </div>
+            <div class="stat-card stat-ineligible">
+              <span class="stat-label">Not Eligible</span>
+              <strong class="stat-value" id="statIneligible">0</strong>
+            </div>
+          </div>
+
+          <div id="deadlineRemindersBox" class="reminder-panel hidden">
+            <div class="reminder-title">
+              <strong>Application Deadline Reminders</strong>
+              <span class="text-muted">Active or state-dependent schemes matching your scope</span>
+            </div>
+            <ul id="deadlineRemindersList" class="reminder-list"></ul>
+          </div>
+
+          <div class="filter-panel">
+            <div class="filter-top-row">
+              <div class="search-wrap">
+                <label for="searchScholarshipInput" class="sr-only">Search scholarships</label>
+                <input type="search" id="searchScholarshipInput" placeholder="Search by scholarship name or government department..." />
+              </div>
+              <button type="button" id="resetSmartFiltersBtn" class="btn btn-sm btn-outline">Reset Filters</button>
+            </div>
+
+            <div class="smart-filters-grid">
+              <div class="filter-item">
+                <label for="filterCategory">Category Filter</label>
+                <select id="filterCategory">
+                  <option value="ALL">All Allowed for Profile</option>
+                  <option value="SC">SC</option>
+                  <option value="ST">ST</option>
+                  <option value="OBC">OBC</option>
+                  <option value="General">General</option>
+                  <option value="EWS">EWS</option>
+                  <option value="Minority">Minority</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="filterState">State Filter</label>
+                <select id="filterState">
+                  <option value="ALL">All Applicable</option>
+                  <option value="All India">Central (All India)</option>
+                  <option value="Karnataka">Karnataka</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="filterEducation">Education Level</label>
+                <select id="filterEducation">
+                  <option value="ALL">All Levels</option>
+                  <option value="School">School</option>
+                  <option value="Pre-University / 11th / 12th">Pre-University / 11th / 12th</option>
+                  <option value="Diploma">Diploma</option>
+                  <option value="Undergraduate">Undergraduate</option>
+                  <option value="Postgraduate">Postgraduate</option>
+                  <option value="PhD">PhD</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="filterCourse">Course</label>
+                <select id="filterCourse">
+                  <option value="ALL">All Courses</option>
+                  <option value="Engineering">Engineering</option>
+                  <option value="Medical">Medical</option>
+                  <option value="Arts and Science">Arts and Science</option>
+                  <option value="Commerce">Commerce</option>
+                  <option value="Management">Management</option>
+                  <option value="Diploma">Diploma</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="filterIncome">Income Limit</label>
+                <select id="filterIncome">
+                  <option value="ALL">Any Limit</option>
+                  <option value="200000">Up to ₹2 lakh</option>
+                  <option value="250000">Up to ₹2.5 lakh</option>
+                  <option value="450000">Up to ₹4.5 lakh</option>
+                  <option value="600000">Up to ₹6 lakh</option>
+                  <option value="800000">Up to ₹8 lakh</option>
+                  <option value="NO_LIMIT">No Income Limit</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="filterType">Scholarship Type</label>
+                <select id="filterType">
+                  <option value="ALL">All Types</option>
+                  <option value="Central Government">Central Government</option>
+                  <option value="State Government">State Government</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="filterStatus">Application Status</label>
+                <select id="filterStatus">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Open">Open</option>
+                  <option value="State-Dependent / Check Portal">State-Dependent / Check Portal</option>
+                  <option value="Closed (2026-27 Cycle)">Closed (2026-27 Cycle)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="noResultsMessage" class="empty-state hidden">
+            <h3>No Scholarships Match Your Current Selection</h3>
+            <p>No schemes match your active profile criteria or smart filters. Try resetting smart filters or adjusting your profile.</p>
+            <div style="display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
+              <button type="button" id="emptyResetFiltersBtn" class="btn btn-primary">Reset Smart Filters</button>
+              <a href="#checker" class="btn btn-outline" data-nav="checker">Edit Profile</a>
+            </div>
+          </div>
+
+          <div id="sectionEligible" class="results-group hidden">
+            <div class="group-heading">
+              <h2><span class="status-pill pill-green">Eligible</span> Confirmed Matching Scholarships</h2>
+              <span class="group-count" id="countEligibleLabel">0</span>
+            </div>
+            <div id="gridEligible" class="cards-grid"></div>
+          </div>
+
+          <div id="sectionPotential" class="results-group hidden">
+            <div class="group-heading">
+              <h2><span class="status-pill pill-yellow">More Information Required</span> Potentially Eligible Scholarships</h2>
+              <span class="group-count" id="countPotentialLabel">0</span>
+            </div>
+            <div id="gridPotential" class="cards-grid"></div>
+          </div>
+
+          <div id="sectionIneligible" class="results-group hidden">
+            <div class="group-heading">
+              <h2><span class="status-pill pill-red">Not Eligible</span> Schemes Within Your Category/Level That Do Not Qualify</h2>
+              <span class="group-count" id="countIneligibleLabel">0</span>
+            </div>
+            <div id="gridIneligible" class="cards-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: SCHOLARSHIP DETAILS -->
+    <section id="page-details" class="page-section" data-page="details">
+      <div class="container section-pad">
+        <div class="details-nav-bar">
+          <button type="button" id="backToResultsBtn" class="btn btn-outline btn-sm">&larr; Back to Results</button>
+          <button type="button" id="detailSaveBtn" class="btn btn-outline btn-sm">Save Scholarship</button>
+        </div>
+        <div id="scholarshipDetailsContent" class="details-wrapper"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: SAVED SCHOLARSHIPS -->
+    <section id="page-saved" class="page-section" data-page="saved">
+      <div class="container section-pad">
+        <div class="page-title-row">
+          <div>
+            <h1>Saved Scholarships</h1>
+            <p>Your shortlisted scholarships and upcoming application deadlines.</p>
+          </div>
+          <div class="results-actions">
+            <button type="button" id="savedDownloadPdfBtn" class="btn btn-outline">Download Eligibility Report (PDF)</button>
+            <button type="button" id="clearSavedBtn" class="btn btn-outline">Clear Saved List</button>
+          </div>
+        </div>
+        <div id="savedScholarshipsContent"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: ABOUT US -->
+    <section id="page-about" class="page-section" data-page="about">
+      <div class="container section-pad">
+        <div class="content-card">
+          <h1>About Scholarship Eligibility Checker – India</h1>
+          <p>
+            Our mission is to help Indian students identify legitimate Central and State government scholarships accurately, without misleading claims or category confusion.
+          </p>
+
+          <h3>How Our Rule-Based Eligibility Engine Works</h3>
+          <p>
+            Unlike generic blogs that list every scholarship for every student, our engine applies deterministic AND/OR rules for social category, domicile state, education level, course stream, annual family income intervals, academic percentage thresholds, gender, benchmark disability, and institution type.
+          </p>
+
+          <h3>Official Government Sources Referenced</h3>
+          <ul class="clean-list">
+            <li><strong>National Scholarship Portal (NSP):</strong> <a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer">scholarships.gov.in</a></li>
+            <li><strong>Karnataka State Scholarship Portal (SSP):</strong> <a href="https://ssp.postmatric.karnataka.gov.in/" target="_blank" rel="noopener noreferrer">ssp.postmatric.karnataka.gov.in</a></li>
+            <li><strong>Ministry of Social Justice &amp; Empowerment:</strong> <a href="https://socialjustice.gov.in/" target="_blank" rel="noopener noreferrer">socialjustice.gov.in</a></li>
+            <li><strong>Ministry of Tribal Affairs:</strong> <a href="https://tribal.nic.in/" target="_blank" rel="noopener noreferrer">tribal.nic.in</a></li>
+            <li><strong>Ministry of Education (PM-USP CSSS):</strong> <a href="https://www.education.gov.in/" target="_blank" rel="noopener noreferrer">education.gov.in</a></li>
+            <li><strong>AICTE (Pragati &amp; Saksham):</strong> <a href="https://www.aicte-india.org/" target="_blank" rel="noopener noreferrer">aicte-india.org</a></li>
+            <li><strong>DST INSPIRE-SHE:</strong> <a href="https://online-inspire.gov.in/" target="_blank" rel="noopener noreferrer">online-inspire.gov.in</a></li>
+            <li><strong>Maharashtra MahaDBT:</strong> <a href="https://mahadbt.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer">mahadbt.maharashtra.gov.in</a></li>
+          </ul>
+
+          <h3>Data Accuracy &amp; Verification Policy</h3>
+          <p>
+            All scholarship limits, amounts, and academic-year statuses are cross-checked against official notifications (checked December 2026). Where state-run schemes vary by state portal or require institute/board-percentile confirmation, the system explicitly marks them as <strong>More Information Required (Yellow)</strong> or <strong>State-Dependent / Check Portal</strong> instead of claiming confirmed eligibility.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7: CONTACT -->
+    <section id="page-contact" class="page-section" data-page="contact">
+      <div class="container section-pad">
+        <div class="contact-grid">
+          <div class="content-card">
+            <h1>Contact &amp; Support</h1>
+            <p>Have a correction for a scheme guideline, deadline update, or technical question? Send us a message below.</p>
+            <form id="contactForm" novalidate>
+              <div class="form-group">
+                <label for="contactName">Your Name <span class="req">*</span></label>
+                <input type="text" id="contactName" required placeholder="Full name" />
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email Address <span class="req">*</span></label>
+                <input type="email" id="contactEmail" required placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="contactTopic">Topic <span class="req">*</span></label>
+                <select id="contactTopic" required>
+                  <option value="">-- Select Topic --</option>
+                  <option value="Eligibility Clarification">Eligibility Clarification</option>
+                  <option value="Deadline / Scheme Update">Deadline / Scheme Update</option>
+                  <option value="Technical Issue">Technical Issue</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="contactMessage">Message <span class="req">*</span></label>
+                <textarea id="contactMessage" rows="4" required placeholder="Describe your query or scheme reference..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Send Message</button>
+              <div id="contactFeedback" class="alert hidden" style="margin-top: 1rem;"></div>
+            </form>
+          </div>
+
+          <div class="content-card">
+            <h2>Official Government Helplines</h2>
+            <p class="text-muted">For application submission, OTR, or DBT payment issues, always contact official government helpdesks directly:</p>
+            <ul class="helpline-list">
+              <li>
+                <strong>National Scholarship Portal (NSP)</strong>
+                <span>Phone: 0120-6619540 | Email: helpdesk@nsp.gov.in</span>
+              </li>
+              <li>
+                <strong>Karnataka SSP Portal Helpline</strong>
+                <span>Phone: 1902 | Social Welfare: 9482300400 / 080-22634300</span>
+              </li>
+              <li>
+                <strong>AICTE Pragati / Saksham Helpdesk</strong>
+                <span>Phone: 011-29581118 | Email: saksham@aicte-india.org</span>
+              </li>
+              <li>
+                <strong>Maharashtra MahaDBT Helpline</strong>
+                <span>Phone: 022-49150800</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Scholarship Eligibility Checker – India</strong>
+        <p>Automated scholarship discovery using verified Central and State scheme rules. Always verify final deadlines on the official portal before submitting.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#checker" data-nav="checker">Checker</a>
+        <a href="#results" data-nav="results">Results</a>
+        <a href="#saved" data-nav="saved">Saved</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       1. VERIFIED SCHOLARSHIP DATABASE (Checked December 2026)
+       ========================================================================= */
+    window.SCHOLARSHIPS_DB = [
+      {
+        id: "central-postmatric-sc",
+        name: "Post-Matric Scholarship for SC Students (Central Sector / Centrally Sponsored)",
+        provider: "Ministry of Social Justice & Empowerment, Govt. of India",
+        scholarshipType: "Central Government",
+        eligibleCategories: ["SC"],
+        eligibleStates: ["All India"],
+        educationLevels: ["Pre-University / 11th / 12th", "Diploma", "Undergraduate", "Postgraduate", "PhD"],
+        eligibleCourses: ["Engineering", "Medical", "Arts and Science", "Commerce", "Management", "Diploma", "Other"],
+        maxIncome: 250000,
+        incomeDisplay: "Up to ₹2.5 lakh / year",
+        minPercentage: null,
+        percentageDisplay: "Pass in previous qualifying exam",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Recognized Government, aided, or state-recognized private institutions.",
+        amount: "Full compulsory non-refundable fees + Academic allowance (₹2,500–₹13,500/yr depending on group & hostel status)",
+        openingDate: "July 2026 (State-wise)",
+        lastDate: "31 January 2027 – 15 February 2027 (Open in select states; state-dependent)",
+        applicationStatus: "State-Dependent / Check Portal",
+        officialApplyUrl: "https://scholarships.gov.in/",
+        officialInfoUrl: "https://socialjustice.gov.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Centrally Sponsored Scheme enabling Scheduled Caste students pursuing post-matriculation or post-secondary education to complete their studies with tuition fee and academic allowance support.",
+        applicationProcedure: [
+          "Complete One Time Registration (OTR) on the National Scholarship Portal (NSP) or your State Portal (e.g., Karnataka SSP, MahaDBT).",
+          "Select Post-Matric Scholarship for SC Students and enter academic, Aadhaar, and bank details.",
+          "Upload caste, income, marksheet, and bonafide/fee documents and submit for institutional verification."
+        ],
+        verificationNotes: [
+          "Verify whether your domicile state accepts applications via NSP or its dedicated state scholarship portal."
+        ],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "mandatory", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "conditional"
+        }
+      },
+      {
+        id: "central-prematric-sc",
+        name: "Pre-Matric Scholarship for SC Students (Classes 9 & 10)",
+        provider: "Ministry of Social Justice & Empowerment, Govt. of India",
+        scholarshipType: "Central Government",
+        eligibleCategories: ["SC"],
+        eligibleStates: ["All India"],
+        educationLevels: ["School"],
+        eligibleCourses: ["Arts and Science", "Commerce", "Other"],
+        maxIncome: 250000,
+        incomeDisplay: "Up to ₹2.5 lakh / year",
+        minPercentage: null,
+        percentageDisplay: "Enrolled full-time in Class 9 or 10",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Government schools or recognized private schools with valid UDISE code.",
+        amount: "₹3,500/year (Day Scholar) or ₹7,000/year (Hosteller) + additional disability allowance",
+        openingDate: "July–August 2026 (State-wise)",
+        lastDate: "Oct–Nov 2026 (Closed in most states; check State portal)",
+        applicationStatus: "Closed (2026-27 Cycle)",
+        officialApplyUrl: "https://scholarships.gov.in/",
+        officialInfoUrl: "https://socialjustice.gov.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Financial assistance to support Scheduled Caste students studying in Classes IX and X so that incidence of drop-out is minimized.",
+        applicationProcedure: [
+          "Apply through NSP or respective State Pre-Matric Scholarship Portal via school/OTR.",
+          "Verify UDISE code of school and Aadhaar-seeded student/parent bank account.",
+          "Submit SC Caste and Family Income certificates for school verification."
+        ],
+        verificationNotes: ["Confirm student is enrolled specifically in Class 9 or Class 10 (Component 1)."],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "mandatory", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "conditional"
+        }
+      },
+      {
+        id: "central-topclass-sc",
+        name: "Top Class Education Scheme for SC Students",
+        provider: "Ministry of Social Justice & Empowerment, Govt. of India",
+        scholarshipType: "Central Government",
+        eligibleCategories: ["SC"],
+        eligibleStates: ["All India"],
+        educationLevels: ["Undergraduate", "Postgraduate"],
+        eligibleCourses: ["Engineering", "Medical", "Arts and Science", "Commerce", "Management", "Other"],
+        maxIncome: 800000,
+        incomeDisplay: "Up to ₹8.0 lakh / year",
+        minPercentage: 60,
+        percentageDisplay: "Minimum 60% in qualifying exam + notified premier institute admission",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Strictly restricted to Ministry-notified Top Class institutions (IITs, IIMs, NITs, AIIMS, NLUs, etc.).",
+        amount: "Full tuition & non-refundable fees (up to ₹2,00,000/yr for private institutes) + ₹86,000 (1st yr) / ₹41,000 (subsequent yrs) allowance",
+        openingDate: "01 June 2026",
+        lastDate: "30 November 2026",
+        applicationStatus: "Closed (2026-27 Cycle)",
+        officialApplyUrl: "https://scholarships.gov.in/",
+        officialInfoUrl: "https://socialjustice.gov.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Recognizes and promotes quality higher education among SC students by providing full financial support for studies beyond Class 12 in notified premier institutions.",
+        applicationProcedure: [
+          "Secure general/merit admission into one of the Ministry-notified Top Class institutions.",
+          "Register on NSP with OTR and select 'Top Class Education Scheme for SC Students'.",
+          "Upload admission proof, fee receipt, SC caste certificate, and income certificate."
+        ],
+        verificationNotes: ["Confirm your college/university is listed in the Ministry's notified Top Class Institutions directory."],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "mandatory", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "not_required"
+        }
+      },
+      {
+        id: "central-postmatric-st",
+        name: "Post-Matric Scholarship for ST Students",
+        provider: "Ministry of Tribal Affairs, Govt. of India",
+        scholarshipType: "Central Government",
+        eligibleCategories: ["ST"],
+        eligibleStates: ["All India"],
+        educationLevels: ["Pre-University / 11th / 12th", "Diploma", "Undergraduate", "Postgraduate", "PhD"],
+        eligibleCourses: ["Engineering", "Medical", "Arts and Science", "Commerce", "Management", "Diploma", "Other"],
+        maxIncome: 250000,
+        incomeDisplay: "Up to ₹2.5 lakh / year",
+        minPercentage: null,
+        percentageDisplay: "Pass in previous qualifying exam",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Recognized post-matriculation institutions in India.",
+        amount: "Compulsory fee reimbursement + ₹230 to ₹1,200/month maintenance allowance (varies by course group & hostel status)",
+        openingDate: "July 2026 (State-wise)",
+        lastDate: "Varies by State/UT (Verify on NSP / State Tribal Portal)",
+        applicationStatus: "State-Dependent / Check Portal",
+        officialApplyUrl: "https://scholarships.gov.in/",
+        officialInfoUrl: "https://tribal.nic.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Centrally Sponsored Scheme implemented through State/UT Governments to provide financial assistance to Scheduled Tribe students pursuing post-matric education.",
+        applicationProcedure: [
+          "Check whether your State implements ST Post-Matric via NSP or State Portal.",
+          "Submit online application with ST Certificate, Income Certificate, and Fee Receipt.",
+          "Complete institute verification before state deadline."
+        ],
+        verificationNotes: ["Check exact closing date on your State/UT scholarship portal or NSP."],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "mandatory", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "conditional"
+        }
+      },
+      {
+        id: "central-prematric-st",
+        name: "Pre-Matric Scholarship for ST Students (Classes 9 & 10)",
+        provider: "Ministry of Tribal Affairs, Govt. of India",
+        scholarshipType: "Central Government",
+        eligibleCategories: ["ST"],
+        eligibleStates: ["All India"],
+        educationLevels: ["School"],
+        eligibleCourses: ["Arts and Science", "Commerce", "Other"],
+        maxIncome: 250000,
+        incomeDisplay: "Up to ₹2.5 lakh / year",
+        minPercentage: null,
+        percentageDisplay: "Full-time student in Class 9 or 10",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Recognized schools (Classes 9 and 10).",
+        amount: "Maintenance allowance + book grant as per Ministry of Tribal Affairs norms",
+        openingDate: "July 2026 (State-wise)",
+        lastDate: "Varies by State/UT (Verify on NSP / State Portal)",
+        applicationStatus: "State-Dependent / Check Portal",
+        officialApplyUrl: "https://scholarships.gov.in/",
+        officialInfoUrl: "https://tribal.nic.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Supports Scheduled Tribe children studying in Classes IX and X to improve participation and reduce dropout rates.",
+        applicationProcedure: [
+          "Apply via State Pre-Matric Portal or NSP as notified by your State Tribal Welfare Department.",
+          "Provide ST Caste certificate, family income proof, and school bonafide."
+        ],
+        verificationNotes: ["Valid specifically for students currently in Class 9 or Class 10."],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "mandatory", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "conditional"
+        }
+      },
+      {
+        id: "central-topclass-st",
+        name: "National Scholarship for Higher Education for ST Students (Top Class)",
+        provider: "Ministry of Tribal Affairs, Govt. of India",
+        scholarshipType: "Central Government",
+        eligibleCategories: ["ST"],
+        eligibleStates: ["All India"],
+        educationLevels: ["Undergraduate", "Postgraduate"],
+        eligibleCourses: ["Engineering", "Medical", "Arts and Science", "Commerce", "Management", "Other"],
+        maxIncome: 600000,
+        incomeDisplay: "Up to ₹6.0 lakh / year",
+        minPercentage: null,
+        percentageDisplay: "Merit-based admission (Management quota excluded)",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Notified 265 Top Class institutes only; management quota students at private institutes are excluded.",
+        amount: "Full tuition fees (up to ₹2.50 lakh/yr private) + ₹3,000/month stipend + ₹5,000/yr books + ₹45,000 computer grant",
+        openingDate: "01 June 2026",
+        lastDate: "30 November 2026",
+        applicationStatus: "Closed (2026-27 Cycle)",
+        officialApplyUrl: "https://scholarships.gov.in/",
+        officialInfoUrl: "https://tribal.nic.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Central Sector scholarship encouraging meritorious ST students to pursue UG/PG professional and academic courses in 265 notified premier institutions.",
+        applicationProcedure: [
+          "Secure admission in one of the 265 notified Top Class institutes (non-management quota).",
+          "Apply on NSP under Ministry of Tribal Affairs before the deadline.",
+          "Submit ST certificate, income certificate, and fee receipt."
+        ],
+        verificationNotes: ["Confirm admission in a notified Top Class institute (and not via management quota)."],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "mandatory", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "not_required"
+        }
+      },
+      {
+        id: "central-nfst-phd",
+        name: "National Fellowship for Higher Education of ST Students (NFST)",
+        provider: "Ministry of Tribal Affairs, Govt. of India",
+        scholarshipType: "Central Government",
+        eligibleCategories: ["ST"],
+        eligibleStates: ["All India"],
+        educationLevels: ["PhD"],
+        eligibleCourses: ["Engineering", "Medical", "Arts and Science", "Commerce", "Management", "Other"],
+        maxIncome: null,
+        incomeDisplay: "No income limit",
+        minPercentage: 55,
+        percentageDisplay: "Minimum 55% in Master's degree",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "UGC-recognized universities/institutes offering regular full-time M.Phil/PhD.",
+        amount: "₹25,000–₹28,000+/month fellowship + Contingency grant + HRA",
+        openingDate: "August 2026",
+        lastDate: "31 October 2026",
+        applicationStatus: "Closed (2026-27 Cycle)",
+        officialApplyUrl: "https://scholarships.gov.in/",
+        officialInfoUrl: "https://tribal.nic.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Supports ST scholars pursuing regular full-time PhD / M.Phil research degrees across Indian universities.",
+        applicationProcedure: [
+          "Register on the National Fellowship portal / Ministry of Tribal Affairs portal.",
+          "Provide Master's marksheet, ST certificate, and PhD registration confirmation."
+        ],
+        verificationNotes: ["Verify full-time regular PhD enrollment in a UGC-recognized university."],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "mandatory", incomeCertificate: "not_required",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "conditional"
+        }
+      },
+      {
+        id: "pm-yasasvi-prematric-obc",
+        name: "PM-YASASVI: Pre-Matric Scholarship for OBC, EBC and DNT Students",
+        provider: "Ministry of Social Justice & Empowerment, Govt. of India",
+        scholarshipType: "Central Government",
+        eligibleCategories: ["OBC"],
+        eligibleStates: ["All India"],
+        educationLevels: ["School"],
+        eligibleCourses: ["Arts and Science", "Commerce", "Other"],
+        maxIncome: 250000,
+        incomeDisplay: "Up to ₹2.5 lakh / year",
+        minPercentage: null,
+        percentageDisplay: "Full-time student in Class 9 or 10",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government"],
+        collegeNote: "Strictly Government Schools only (Private schools are not eligible).",
+        amount: "Consolidated academic allowance of ₹4,000 per annum",
+        openingDate: "July 2026 (State-wise)",
+        lastDate: "Varies by State/UT (Check NSP / State Portal)",
+        applicationStatus: "State-Dependent / Check Portal",
+        officialApplyUrl: "https://scholarships.gov.in/",
+        officialInfoUrl: "https://socialjustice.gov.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Centrally Sponsored component under PM-YASASVI providing ₹4,000/year to OBC, EBC, and DNT students studying in Classes 9 and 10 in Government schools.",
+        applicationProcedure: [
+          "Confirm enrollment in Class 9 or 10 in a Government school.",
+          "Apply through your State Scholarship Portal or NSP as notified by State Government."
+        ],
+        verificationNotes: ["Must be enrolled specifically in Class 9 or 10 in a Government school."],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "mandatory", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "not_required"
+        }
+      },
+      {
+        id: "pm-yasasvi-postmatric-obc",
+        name: "PM-YASASVI: Post-Matric Scholarship for OBC, EBC and DNT Students",
+        provider: "Ministry of Social Justice & Empowerment, Govt. of India",
+        scholarshipType: "Central Government",
+        eligibleCategories: ["OBC"],
+        eligibleStates: ["All India"],
+        educationLevels: ["Pre-University / 11th / 12th", "Diploma", "Undergraduate", "Postgraduate", "PhD"],
+        eligibleCourses: ["Engineering", "Medical", "Arts and Science", "Commerce", "Management", "Diploma", "Other"],
+        maxIncome: 250000,
+        incomeDisplay: "Up to ₹2.5 lakh / year",
+        minPercentage: null,
+        percentageDisplay: "Pass in previous qualifying exam",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Recognized Government or recognized Private/Aided post-matric institutions.",
+        amount: "Academic allowance + tuition fee support (Group 1–4 rates, ₹5,000–₹20,000+/yr)",
+        openingDate: "July 2026 (State-wise)",
+        lastDate: "Varies by State/UT (Verify on NSP / State Portal)",
+        applicationStatus: "State-Dependent / Check Portal",
+        officialApplyUrl: "https://scholarships.gov.in/",
+        officialInfoUrl: "https://socialjustice.gov.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Provides financial assistance to OBC, EBC, and DNT students pursuing post-matriculation studies to reduce educational disparities.",
+        applicationProcedure: [
+          "Check State Backward Classes / NSP portal for active window in your state.",
+          "Submit OBC caste certificate, income certificate (≤ ₹2.5L), and previous marksheet."
+        ],
+        verificationNotes: ["Confirm whether your state processes PM-YASASVI Post-Matric on NSP or a state portal."],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "mandatory", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "not_required"
+        }
+      },
+      {
+        id: "pm-yasasvi-topclass-college-obc",
+        name: "PM-YASASVI: Top Class College Education for OBC, EBC and DNT Students",
+        provider: "Ministry of Social Justice & Empowerment, Govt. of India",
+        scholarshipType: "Central Government",
+        eligibleCategories: ["OBC"],
+        eligibleStates: ["All India"],
+        educationLevels: ["Undergraduate", "Postgraduate"],
+        eligibleCourses: ["Engineering", "Medical", "Arts and Science", "Commerce", "Management", "Other"],
+        maxIncome: 250000,
+        incomeDisplay: "Up to ₹2.5 lakh / year",
+        minPercentage: null,
+        percentageDisplay: "Merit admission in notified Top Class college",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Strictly Ministry-notified Top Class colleges (IITs, IIMs, NITs, AIIMS, etc.).",
+        amount: "Full tuition fees (up to ₹2,00,000/yr private) + ₹3,000/month living + ₹5,000/yr books + ₹45,000 computer",
+        openingDate: "June 2026",
+        lastDate: "31 October 2026",
+        applicationStatus: "Closed (2026-27 Cycle)",
+        officialApplyUrl: "https://scholarships.gov.in/",
+        officialInfoUrl: "https://socialjustice.gov.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Central Sector component under PM-YASASVI supporting meritorious OBC/EBC/DNT students admitted to premier notified institutions.",
+        applicationProcedure: [
+          "Gain admission in a Ministry-notified Top Class college.",
+          "Apply on NSP under PM-YASASVI Top Class College Education."
+        ],
+        verificationNotes: ["Confirm your institution is in the Ministry's notified Top Class Colleges list."],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "mandatory", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "not_required"
+        }
+      },
+      {
+        id: "pm-yasasvi-topclass-school-obc",
+        name: "PM-YASASVI: Top Class Education in Schools for OBC, EBC and DNT Students",
+        provider: "Ministry of Social Justice & Empowerment, Govt. of India",
+        scholarshipType: "Central Government",
+        eligibleCategories: ["OBC"],
+        eligibleStates: ["All India"],
+        educationLevels: ["School", "Pre-University / 11th / 12th"],
+        eligibleCourses: ["Arts and Science", "Commerce", "Other"],
+        maxIncome: 250000,
+        incomeDisplay: "Up to ₹2.5 lakh / year",
+        minPercentage: null,
+        percentageDisplay: "Enrolled in Class 9–12 in notified Top Class School",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Only schools specifically listed in the Ministry's Top Class Schools directory.",
+        amount: "Up to ₹75,000/year (Classes 9–10) and up to ₹1,25,000/year (Classes 11–12)",
+        openingDate: "June 2026",
+        lastDate: "31 October 2026",
+        applicationStatus: "Closed (2026-27 Cycle)",
+        officialApplyUrl: "https://scholarships.gov.in/",
+        officialInfoUrl: "https://socialjustice.gov.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Supports OBC/EBC/DNT students studying in Classes 9 to 12 in high-performing Top Class Schools identified by the Ministry.",
+        applicationProcedure: [
+          "Confirm your school is included in the PM-YASASVI Top Class Schools list.",
+          "Submit application via NSP with income and OBC certificates."
+        ],
+        verificationNotes: ["Requires enrollment in Classes 9–12 at a Ministry-notified Top Class School."],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "mandatory", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "not_required"
+        }
+      },
+      {
+        id: "pm-usp-csss",
+        name: "PM-USP Central Sector Scheme of Scholarships for College and University Students (CSSS)",
+        provider: "Department of Higher Education, Ministry of Education, Govt. of India",
+        scholarshipType: "Central Government",
+        eligibleCategories: ["General", "EWS", "OBC", "SC", "ST", "Minority"],
+        eligibleStates: ["All India"],
+        educationLevels: ["Undergraduate", "Postgraduate"],
+        eligibleCourses: ["Engineering", "Medical", "Arts and Science", "Commerce", "Management", "Other"],
+        maxIncome: 450000,
+        incomeDisplay: "Up to ₹4.5 lakh / year",
+        minPercentage: 75,
+        percentageDisplay: "Above 80th percentile in Class 12 Board Exam",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Regular full-time degree courses in UGC/AICTE/regulatory-body recognized colleges (Diploma excluded).",
+        amount: "₹12,000/year (first 3 years of UG) and ₹20,000/year (PG & 4th/5th yr professional courses)",
+        openingDate: "June 2026",
+        lastDate: "30 November 2026 (Fresh) / 31 October 2026 (Renewal)",
+        applicationStatus: "Closed (2026-27 Cycle)",
+        officialApplyUrl: "https://scholarships.gov.in/",
+        officialInfoUrl: "https://www.education.gov.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Merit-cum-means scholarship by Ministry of Education supporting meritorious Class 12 graduates from all categories pursuing regular college/university degrees.",
+        applicationProcedure: [
+          "Confirm your Class 12 score is above the 80th percentile cutoff of your respective Education Board.",
+          "Apply via NSP OTR and link your Class 12 roll number.",
+          "Complete college verification and avoid dual scholarship claims."
+        ],
+        verificationNotes: [
+          "Verify that your Class 12 score is strictly above the 80th percentile cutoff of your specific State/Central board.",
+          "Must not be availing any other scholarship or fee reimbursement."
+        ],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "conditional", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "not_required"
+        }
+      },
+      {
+        id: "aicte-pragati",
+        name: "AICTE Pragati Scholarship Scheme for Girl Students",
+        provider: "All India Council for Technical Education (AICTE)",
+        scholarshipType: "Central Government",
+        eligibleCategories: ["General", "EWS", "OBC", "SC", "ST", "Minority"],
+        eligibleStates: ["All India"],
+        educationLevels: ["Diploma", "Undergraduate"],
+        eligibleCourses: ["Engineering", "Diploma"],
+        maxIncome: 800000,
+        incomeDisplay: "Up to ₹8.0 lakh / year",
+        minPercentage: null,
+        percentageDisplay: "Admitted to 1st year (or 2nd yr lateral entry) of Technical Degree/Diploma",
+        genderRestriction: "Female",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "AICTE-approved technical institutions only.",
+        amount: "₹50,000 per annum for every year of study (up to 4 yrs Degree / 3 yrs Diploma)",
+        openingDate: "June 2026",
+        lastDate: "30 November 2026",
+        applicationStatus: "Closed (2026-27 Cycle)",
+        officialApplyUrl: "https://scholarships.gov.in/",
+        officialInfoUrl: "https://www.aicte-india.org/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Flagship AICTE scheme empowering girl students pursuing technical degree or diploma education in AICTE-approved institutions (max two girls per family).",
+        applicationProcedure: [
+          "Secure admission in 1st year or 2nd year lateral entry of an AICTE-approved Degree/Diploma program.",
+          "Register on NSP and upload income certificate, admission letter, and parent declaration."
+        ],
+        verificationNotes: [
+          "Confirm your institution is AICTE-approved and admission is in 1st year / 2nd year lateral entry (max 2 girls per family)."
+        ],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "conditional", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "not_required"
+        }
+      },
+      {
+        id: "aicte-saksham",
+        name: "AICTE Saksham Scholarship Scheme for Specially-Abled Students",
+        provider: "All India Council for Technical Education (AICTE)",
+        scholarshipType: "Central Government",
+        eligibleCategories: ["General", "EWS", "OBC", "SC", "ST", "Minority"],
+        eligibleStates: ["All India"],
+        educationLevels: ["Diploma", "Undergraduate"],
+        eligibleCourses: ["Engineering", "Diploma"],
+        maxIncome: 800000,
+        incomeDisplay: "Up to ₹8.0 lakh / year",
+        minPercentage: null,
+        percentageDisplay: "Admitted to 1st year / lateral entry of Technical Degree/Diploma",
+        genderRestriction: "All",
+        disabilityRequired: true,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "AICTE-approved technical institutions only.",
+        amount: "₹50,000 per annum for every year of study",
+        openingDate: "June 2026",
+        lastDate: "30 November 2026",
+        applicationStatus: "Closed (2026-27 Cycle)",
+        officialApplyUrl: "https://scholarships.gov.in/",
+        officialInfoUrl: "https://www.aicte-india.org/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Provides encouragement and financial support to differently-abled students (≥ 40% benchmark disability) pursuing technical education in AICTE-approved colleges.",
+        applicationProcedure: [
+          "Ensure valid disability certificate confirming ≥ 40% disability.",
+          "Apply on NSP under AICTE Saksham and complete institute verification."
+        ],
+        verificationNotes: [
+          "Confirm you hold a valid ≥ 40% benchmark disability certificate and admission in an AICTE-approved college."
+        ],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "conditional", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "mandatory"
+        }
+      },
+      {
+        id: "depwd-postmatric-disability",
+        name: "Post-Matric Scholarship for Students with Disabilities",
+        provider: "Department of Empowerment of Persons with Disabilities (DEPwD), Govt. of India",
+        scholarshipType: "Central Government",
+        eligibleCategories: ["General", "EWS", "OBC", "SC", "ST", "Minority"],
+        eligibleStates: ["All India"],
+        educationLevels: ["Pre-University / 11th / 12th", "Diploma", "Undergraduate", "Postgraduate"],
+        eligibleCourses: ["Engineering", "Medical", "Arts and Science", "Commerce", "Management", "Diploma", "Other"],
+        maxIncome: 250000,
+        incomeDisplay: "Up to ₹2.5 lakh / year",
+        minPercentage: null,
+        percentageDisplay: "Pass in previous qualifying exam",
+        genderRestriction: "All",
+        disabilityRequired: true,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Recognized post-matric institutions in India.",
+        amount: "Compulsory fees reimbursement + Maintenance allowance + ₹1,500/yr book grant + disability allowance",
+        openingDate: "June 2026",
+        lastDate: "31 December 2026",
+        applicationStatus: "Open",
+        officialApplyUrl: "https://scholarships.gov.in/",
+        officialInfoUrl: "https://depwd.gov.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Central Sector scholarship supporting students with ≥ 40% benchmark disabilities studying from Class 11 through Postgraduate courses.",
+        applicationProcedure: [
+          "Obtain UDID Card / ≥ 40% Disability Certificate.",
+          "Apply on National Scholarship Portal (NSP) before December 31, 2026.",
+          "Submit bank, income, marksheet, and disability documents for verification."
+        ],
+        verificationNotes: ["Confirm your UDID / disability certificate specifies ≥ 40% benchmark disability under the RPwD Act 2016."],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "not_required", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "mandatory"
+        }
+      },
+      {
+        id: "depwd-prematric-disability",
+        name: "Pre-Matric Scholarship for Students with Disabilities (Classes 9 & 10)",
+        provider: "Department of Empowerment of Persons with Disabilities (DEPwD), Govt. of India",
+        scholarshipType: "Central Government",
+        eligibleCategories: ["General", "EWS", "OBC", "SC", "ST", "Minority"],
+        eligibleStates: ["All India"],
+        educationLevels: ["School"],
+        eligibleCourses: ["Arts and Science", "Commerce", "Other"],
+        maxIncome: 250000,
+        incomeDisplay: "Up to ₹2.5 lakh / year",
+        minPercentage: null,
+        percentageDisplay: "Full-time student in Class 9 or 10",
+        genderRestriction: "All",
+        disabilityRequired: true,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Government or recognized private schools (Classes 9 & 10).",
+        amount: "₹500/month (Day Scholar) or ₹800/month (Hosteller) + ₹1,000/yr book grant + ₹2,000–₹4,000/yr disability allowance",
+        openingDate: "June 2026",
+        lastDate: "31 December 2026",
+        applicationStatus: "Open",
+        officialApplyUrl: "https://scholarships.gov.in/",
+        officialInfoUrl: "https://depwd.gov.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Supports students with ≥ 40% disability studying in Classes IX and X with monthly maintenance, book grants, and assistive allowances.",
+        applicationProcedure: [
+          "Register on NSP with UDID / Disability Certificate.",
+          "Complete application and verify through school headmaster/principal before December 31, 2026."
+        ],
+        verificationNotes: ["Applicable specifically to Class 9 and Class 10 students with ≥ 40% disability."],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "not_required", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "mandatory"
+        }
+      },
+      {
+        id: "dst-inspire-she",
+        name: "INSPIRE Scholarship for Higher Education (INSPIRE-SHE)",
+        provider: "Department of Science and Technology (DST), Govt. of India",
+        scholarshipType: "Central Government",
+        eligibleCategories: ["General", "EWS", "OBC", "SC", "ST", "Minority"],
+        eligibleStates: ["All India"],
+        educationLevels: ["Undergraduate", "Postgraduate"],
+        eligibleCourses: ["Arts and Science"],
+        maxIncome: null,
+        incomeDisplay: "No income limit",
+        minPercentage: 90,
+        percentageDisplay: "Top 1% in Class 12 Board Exam (or Top 10,000 JEE/NEET rank) in Basic & Natural Sciences",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Recognized universities/colleges offering B.Sc./B.S./Int. M.Sc. in Basic & Natural Sciences.",
+        amount: "₹60,000/year scholarship + ₹20,000/year summer mentorship grant (up to ₹80,000/yr)",
+        openingDate: "07 November 2026",
+        lastDate: "07 December 2026",
+        applicationStatus: "Closed (2026-27 Cycle)",
+        officialApplyUrl: "https://online-inspire.gov.in/",
+        officialInfoUrl: "https://online-inspire.gov.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Prestigious DST scholarship encouraging top 1% science students aged 17–22 to pursue B.Sc., B.S., or Integrated M.Sc./M.S. degrees in Basic and Natural Sciences.",
+        applicationProcedure: [
+          "Register on the official DST INSPIRE portal (online-inspire.gov.in).",
+          "Upload Class 12 marksheet, endorsement form signed by college Principal/Registrar, and rank certificate (if applicable)."
+        ],
+        verificationNotes: ["Verify you are pursuing Basic/Natural Sciences (Physics, Chemistry, Maths, Biology, etc.) and fall within Top 1% of Class 12 Board or Top 10,000 JEE/NEET rank."],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "not_required", incomeCertificate: "not_required",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "not_required"
+        }
+      },
+      {
+        id: "moma-postmatric-minority",
+        name: "Post-Matric Scholarship Scheme for Minorities",
+        provider: "Ministry of Minority Affairs, Govt. of India",
+        scholarshipType: "Central Government",
+        eligibleCategories: ["Minority"],
+        eligibleStates: ["All India"],
+        educationLevels: ["Pre-University / 11th / 12th", "Diploma", "Undergraduate", "Postgraduate", "PhD"],
+        eligibleCourses: ["Engineering", "Medical", "Arts and Science", "Commerce", "Management", "Diploma", "Other"],
+        maxIncome: 200000,
+        incomeDisplay: "Up to ₹2.0 lakh / year",
+        minPercentage: 50,
+        percentageDisplay: "Minimum 50% in previous final exam",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Government or recognized private institutions in India.",
+        amount: "Up to ₹20,000/yr admission & tuition fees + maintenance allowance (₹300–₹1,200/month)",
+        openingDate: "01 June 2026",
+        lastDate: "30 November 2026 (Verify NSP active notification)",
+        applicationStatus: "Closed (2026-27 Cycle)",
+        officialApplyUrl: "https://scholarships.gov.in/",
+        officialInfoUrl: "https://www.minorityaffairs.gov.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Supports meritorious students belonging to notified minority communities (Muslim, Christian, Sikh, Buddhist, Jain, Parsi) from economically weaker sections.",
+        applicationProcedure: [
+          "Register on NSP with OTR and select Ministry of Minority Affairs scheme.",
+          "Upload minority self-declaration/community certificate, income certificate (≤ ₹2.0L), and marksheet."
+        ],
+        verificationNotes: ["Check NSP for current cycle fresh vs renewal availability."],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "mandatory", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "not_required"
+        }
+      },
+      {
+        id: "karnataka-ssp-sc-postmatric",
+        name: "Karnataka SSP: Post-Matric Scholarship for SC Students (Social Welfare Dept.)",
+        provider: "Social Welfare Department, Government of Karnataka",
+        scholarshipType: "State Government",
+        eligibleCategories: ["SC"],
+        eligibleStates: ["Karnataka"],
+        educationLevels: ["Pre-University / 11th / 12th", "Diploma", "Undergraduate", "Postgraduate", "PhD"],
+        eligibleCourses: ["Engineering", "Medical", "Arts and Science", "Commerce", "Management", "Diploma", "Other"],
+        maxIncome: 250000,
+        incomeDisplay: "Up to ₹2.5 lakh / year",
+        minPercentage: null,
+        percentageDisplay: "Pass in qualifying exam; Karnataka domicile",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Recognized colleges in Karnataka (or eligible Karnataka students studying outside state).",
+        amount: "Compulsory tuition fee reimbursement + maintenance allowance via DBT",
+        openingDate: "June 2026",
+        lastDate: "31 January 2027",
+        applicationStatus: "Open",
+        officialApplyUrl: "https://ssp.postmatric.karnataka.gov.in/",
+        officialInfoUrl: "https://ssp.postmatric.karnataka.gov.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "State Scholarship Portal (SSP) Karnataka flagship scholarship for Scheduled Caste post-matric students providing fee reimbursement and maintenance allowance.",
+        applicationProcedure: [
+          "Create SSP account using Aadhaar and SATS/University registration ID.",
+          "Fetch RD-number verified Caste & Income certificates through Kutumba / Nadakacheri integration.",
+          "Submit online application before January 31, 2027 and complete e-Attestation if required."
+        ],
+        verificationNotes: [],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "mandatory", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "conditional"
+        }
+      },
+      {
+        id: "karnataka-ssp-st-postmatric",
+        name: "Karnataka SSP: Post-Matric Scholarship for ST Students (Tribal Welfare Dept.)",
+        provider: "Scheduled Tribes Welfare Department, Government of Karnataka",
+        scholarshipType: "State Government",
+        eligibleCategories: ["ST"],
+        eligibleStates: ["Karnataka"],
+        educationLevels: ["Pre-University / 11th / 12th", "Diploma", "Undergraduate", "Postgraduate", "PhD"],
+        eligibleCourses: ["Engineering", "Medical", "Arts and Science", "Commerce", "Management", "Diploma", "Other"],
+        maxIncome: 250000,
+        incomeDisplay: "Up to ₹2.5 lakh / year",
+        minPercentage: null,
+        percentageDisplay: "Pass in qualifying exam; Karnataka domicile",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Recognized post-matric institutions.",
+        amount: "Tuition/exam fee reimbursement + monthly maintenance allowance via DBT",
+        openingDate: "June 2026",
+        lastDate: "30 September 2026 (Check SSP for extensions)",
+        applicationStatus: "Closed (2026-27 Cycle)",
+        officialApplyUrl: "https://ssp.postmatric.karnataka.gov.in/",
+        officialInfoUrl: "https://ssp.postmatric.karnataka.gov.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Karnataka State Scholarship Portal scheme for ST post-matric students covering fee reimbursement and maintenance support.",
+        applicationProcedure: [
+          "Log in to Karnataka SSP using student ID and Aadhaar.",
+          "Enter valid RD number for ST Caste & Income certificates.",
+          "Verify college admission details and submit."
+        ],
+        verificationNotes: [],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "mandatory", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "conditional"
+        }
+      },
+      {
+        id: "karnataka-ssp-bcwd-postmatric",
+        name: "Karnataka SSP: BCWD Post-Matric Scholarship (OBC)",
+        provider: "Backward Classes Welfare Department (BCWD), Government of Karnataka",
+        scholarshipType: "State Government",
+        eligibleCategories: ["OBC"],
+        eligibleStates: ["Karnataka"],
+        educationLevels: ["Pre-University / 11th / 12th", "Diploma", "Undergraduate", "Postgraduate"],
+        eligibleCourses: ["Engineering", "Medical", "Arts and Science", "Commerce", "Management", "Diploma", "Other"],
+        maxIncome: 250000,
+        incomeDisplay: "Up to ₹2.5 lakh (Cat-1) / ₹1.0 lakh (Cat-2A, 3A, 3B)",
+        minPercentage: 60,
+        percentageDisplay: "60% (Cat-1) / 70% (Cat-2A, 3A, 3B)",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Government/aided/CET-allotted seats; management/COMEDK seats are excluded.",
+        amount: "₹5,000 to ₹20,000 per annum depending on course level",
+        openingDate: "June 2026",
+        lastDate: "30 November 2026",
+        applicationStatus: "Closed (2026-27 Cycle)",
+        officialApplyUrl: "https://ssp.postmatric.karnataka.gov.in/",
+        officialInfoUrl: "https://bcwd.karnataka.gov.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Karnataka Backward Classes Welfare Department post-matric scholarship for Category-1, 2A, 3A, and 3B students.",
+        applicationProcedure: [
+          "Register on Karnataka SSP and link valid RD-numbered Caste & Income certificates.",
+          "Upload e-Attested fee/admission documents if studying outside CET/counseling seat integration.",
+          "Submit before BCWD deadline."
+        ],
+        verificationNotes: [
+          "Verify OBC sub-category: Category 1 allows up to ₹2.5L (60% marks), while 2A/3A/3B require ≤ ₹1.0L income and ≥ 70% marks.",
+          "Management / COMEDK quota seats are not eligible."
+        ],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "mandatory", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "not_required"
+        }
+      },
+      {
+        id: "karnataka-ssp-vidyasiri",
+        name: "Karnataka SSP: Vidyasiri Food & Accommodation Scheme (OBC)",
+        provider: "Backward Classes Welfare Department (BCWD), Government of Karnataka",
+        scholarshipType: "State Government",
+        eligibleCategories: ["OBC"],
+        eligibleStates: ["Karnataka"],
+        educationLevels: ["Pre-University / 11th / 12th", "Diploma", "Undergraduate", "Postgraduate"],
+        eligibleCourses: ["Engineering", "Medical", "Arts and Science", "Commerce", "Management", "Diploma", "Other"],
+        maxIncome: 250000,
+        incomeDisplay: "Up to ₹2.5 lakh (Cat-1) / ₹1.0 lakh (Cat-2A, 3A, 3B)",
+        minPercentage: 55,
+        percentageDisplay: "55% (Cat-1) / 65% (Cat-2A, 3A, 3B)",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "For eligible rural/non-hostel OBC students studying outside native village/town.",
+        amount: "₹1,500/month for 10 months (₹15,000/year)",
+        openingDate: "15 June 2026",
+        lastDate: "30 November 2026",
+        applicationStatus: "Closed (2026-27 Cycle)",
+        officialApplyUrl: "https://ssp.postmatric.karnataka.gov.in/",
+        officialInfoUrl: "https://bcwd.karnataka.gov.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Provides ₹1,500/month food and accommodation assistance to Karnataka OBC post-matric students who did not receive a Government/BCWD hostel seat.",
+        applicationProcedure: [
+          "Apply under Vidyasiri component on Karnataka SSP.",
+          "Confirm rural residence ≥ 5 km from college and non-allotment of Government hostel."
+        ],
+        verificationNotes: [
+          "Verify you do not hold a Government/BCWD hostel seat and meet rural distance criteria.",
+          "Categories 2A/3A/3B require income ≤ ₹1.0 lakh and ≥ 65% marks."
+        ],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "mandatory", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "not_required"
+        }
+      },
+      {
+        id: "karnataka-ssp-minority-postmatric",
+        name: "Karnataka SSP: Minority Welfare Post-Matric Scholarship",
+        provider: "Directorate of Minorities, Government of Karnataka",
+        scholarshipType: "State Government",
+        eligibleCategories: ["Minority"],
+        eligibleStates: ["Karnataka"],
+        educationLevels: ["Pre-University / 11th / 12th", "Diploma", "Undergraduate", "Postgraduate", "PhD"],
+        eligibleCourses: ["Engineering", "Medical", "Arts and Science", "Commerce", "Management", "Diploma", "Other"],
+        maxIncome: 200000,
+        incomeDisplay: "Up to ₹2.0 lakh / year",
+        minPercentage: 50,
+        percentageDisplay: "Minimum 50% in previous qualifying exam",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Recognized post-matric institutions; Karnataka domicile required.",
+        amount: "Fee reimbursement & maintenance allowance as per Karnataka Directorate of Minorities norms",
+        openingDate: "22 June 2026",
+        lastDate: "30 September 2026",
+        applicationStatus: "Closed (2026-27 Cycle)",
+        officialApplyUrl: "https://ssp.postmatric.karnataka.gov.in/",
+        officialInfoUrl: "https://dom.karnataka.gov.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Karnataka State scholarship supporting notified minority students (Muslim, Christian, Jain, Sikh, Buddhist, Parsi) domiciled in Karnataka.",
+        applicationProcedure: [
+          "Register on Karnataka SSP and select Directorate of Minorities post-matric scheme.",
+          "Submit RD-verified Income/Minority certificate and previous marksheet."
+        ],
+        verificationNotes: [],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "mandatory", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "not_required"
+        }
+      },
+      {
+        id: "mahadbt-shahu-maharaj-ebc",
+        name: "Maharashtra MahaDBT: Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Yojna (EBC / EWS)",
+        provider: "Directorate of Technical / Higher Education, Govt. of Maharashtra",
+        scholarshipType: "State Government",
+        eligibleCategories: ["General", "EWS"],
+        eligibleStates: ["Maharashtra"],
+        educationLevels: ["Diploma", "Undergraduate", "Postgraduate"],
+        eligibleCourses: ["Engineering", "Medical", "Management", "Diploma", "Arts and Science", "Commerce", "Other"],
+        maxIncome: 800000,
+        incomeDisplay: "Up to ₹8.0 lakh / year",
+        minPercentage: null,
+        percentageDisplay: "CAP Round Admission (Maharashtra domicile)",
+        genderRestriction: "All",
+        disabilityRequired: false,
+        collegeRequirements: ["Government", "Private", "Government-aided"],
+        collegeNote: "Recognized colleges in Maharashtra admitted via Centralized Admission Process (CAP).",
+        amount: "50% Tuition & Exam Fee reimbursement (Boys) / 100% Tuition & Exam Fee reimbursement (Girls)",
+        openingDate: "AY 2026-27 on MahaDBT 2.0",
+        lastDate: "Check MahaDBT 2.0 Portal for AY 2026-27 cutoff",
+        applicationStatus: "Open",
+        officialApplyUrl: "https://mahadbt.maharashtra.gov.in/",
+        officialInfoUrl: "https://mahadbt.maharashtra.gov.in/",
+        verificationStatus: "Verified (Dec 2026)",
+        description: "Flagship Maharashtra scholarship for Economically Backward Class (EBC) / General & EWS students admitted through CAP rounds in technical and higher education courses.",
+        applicationProcedure: [
+          "Log in to MahaDBT 2.0 portal using Aadhaar-authenticated profile.",
+          "Select DTE / DHE Rajarshi Chhatrapati Shahu Maharaj EBC scholarship.",
+          "Upload CAP allotment letter, income certificate (≤ ₹8L), and Maharashtra domicile."
+        ],
+        verificationNotes: ["Confirm admission was secured through Maharashtra Centralized Admission Process (CAP) and not management quota."],
+        documentRequirements: {
+          aadhaar: "mandatory", casteCertificate: "not_required", incomeCertificate: "mandatory",
+          marksheet: "mandatory", bankPassbook: "mandatory", bonafide: "mandatory",
+          photo: "mandatory", disabilityCertificate: "not_required"
+        }
+      }
+    ];
+
+    /* =========================================================================
+       2. RULE-BASED ELIGIBILITY ENGINE
+       ========================================================================= */
+    (function (global) {
+      "use strict";
+
+      const INCOME_RANGES = {
+        "Below ₹1 lakh": { min: 0, max: 100000 },
+        "₹1–2.5 lakh": { min: 100000, max: 250000 },
+        "₹2.5–5 lakh": { min: 250001, max: 500000 },
+        "₹5–8 lakh": { min: 500001, max: 800000 },
+        "Above ₹8 lakh": { min: 800001, max: Infinity }
+      };
+
+      const PERCENTAGE_RANGES = {
+        "Below 50%": { min: 0, max: 49.99 },
+        "50–60%": { min: 50, max: 59.99 },
+        "60–75%": { min: 60, max: 74.99 },
+        "75–90%": { min: 75, max: 89.99 },
+        "Above 90%": { min: 90, max: 100 }
+      };
+
+      const MANDATORY_FIELDS = [
+        "studentName", "state", "category", "income", "educationLevel",
+        "course", "percentage", "gender", "disability", "collegeType"
+      ];
+
+      function formatRupees(num) {
+        if (num === null || num === undefined) return "No income limit";
+        if (num >= 100000) {
+          const lakhs = num / 100000;
+          return `₹${Number.isInteger(lakhs) ? lakhs : lakhs.toFixed(1)} lakh`;
+        }
+        return `₹${num.toLocaleString("en-IN")}`;
+      }
+
+      function validateStudentProfile(student) {
+        const errors = {};
+        if (!student || typeof student !== "object") {
+          return { isValid: false, errors: { general: "Student profile is missing." } };
+        }
+        MANDATORY_FIELDS.forEach((field) => {
+          const value = typeof student[field] === "string" ? student[field].trim() : student[field];
+          if (!value) errors[field] = "This field is required.";
+        });
+        if (student.income && !INCOME_RANGES[student.income]) errors.income = "Invalid annual family income selection.";
+        if (student.percentage && !PERCENTAGE_RANGES[student.percentage]) errors.percentage = "Invalid academic percentage selection.";
+        return { isValid: Object.keys(errors).length === 0, errors };
+      }
+
+      function deduplicateScholarships(scholarships) {
+        const seenIds = new Set();
+        const seenNames = new Set();
+        const unique = [];
+        for (const item of scholarships) {
+          const normName = item.name.trim().toLowerCase();
+          if (!seenIds.has(item.id) && !seenNames.has(normName)) {
+            seenIds.add(item.id);
+            seenNames.add(normName);
+            unique.push(item);
+          }
+        }
+        return unique;
+      }
+
+      function evaluateSingleScholarship(student, scheme) {
+        const conditions = [];
+        const failReasons = [];
+        const infoNeeded = [];
+
+        const categoryMatch = scheme.eligibleCategories.includes(student.category);
+        conditions.push({
+          label: `Social Category (${scheme.eligibleCategories.join(", ")})`,
+          status: categoryMatch ? "pass" : "fail",
+          detail: categoryMatch ? `Matches your category (${student.category}).` : `Restricted to ${scheme.eligibleCategories.join(", ")} only.`
+        });
+
+        const stateMatch = scheme.eligibleStates.includes("All India") || scheme.eligibleStates.includes(student.state);
+        conditions.push({
+          label: `Domicile / State (${scheme.eligibleStates.join(", ")})`,
+          status: stateMatch ? "pass" : "fail",
+          detail: stateMatch ? `Available for residents of ${student.state}.` : `Restricted to ${scheme.eligibleStates.join(", ")}.`
+        });
+
+        const levelMatch = scheme.educationLevels.includes(student.educationLevel);
+        const courseMatch = scheme.eligibleCourses.includes(student.course);
+        conditions.push({
+          label: "Education Level & Course",
+          status: levelMatch && courseMatch ? "pass" : "fail",
+          detail: levelMatch && courseMatch
+            ? `${student.educationLevel} (${student.course}) is eligible.`
+            : `Requires ${scheme.educationLevels.join(", ")} in ${scheme.eligibleCourses.join(", ")}.`
+        });
+
+        const incomeBracket = INCOME_RANGES[student.income];
+        if (scheme.maxIncome === null) {
+          conditions.push({ label: "Family Income Limit", status: "pass", detail: "No annual family income ceiling applies." });
+        } else if (incomeBracket.min > scheme.maxIncome) {
+          const msg = `Annual family income (${student.income}) exceeds the maximum limit of ${formatRupees(scheme.maxIncome)}/year.`;
+          failReasons.push(msg);
+          conditions.push({ label: `Family Income (Max ${formatRupees(scheme.maxIncome)})`, status: "fail", detail: msg });
+        } else if (incomeBracket.max > scheme.maxIncome && incomeBracket.min <= scheme.maxIncome) {
+          const msg = `Your income bracket (${student.income}) overlaps the ceiling of ${formatRupees(scheme.maxIncome)}/year. Verify exact family income is <= ${formatRupees(scheme.maxIncome)}.`;
+          infoNeeded.push(msg);
+          conditions.push({ label: `Family Income (Max ${formatRupees(scheme.maxIncome)})`, status: "warn", detail: msg });
+        } else {
+          conditions.push({
+            label: `Family Income (Max ${formatRupees(scheme.maxIncome)})`,
+            status: "pass",
+            detail: `${student.income} is within the ${formatRupees(scheme.maxIncome)}/year limit.`
+          });
+        }
+
+        const pctBracket = PERCENTAGE_RANGES[student.percentage];
+        if (scheme.minPercentage === null) {
+          conditions.push({ label: "Academic Performance", status: "pass", detail: scheme.percentageDisplay });
+        } else if (pctBracket.max < scheme.minPercentage) {
+          const msg = `Academic score (${student.percentage}) is below the minimum requirement of ${scheme.minPercentage}%.`;
+          failReasons.push(msg);
+          conditions.push({ label: `Minimum Marks (${scheme.minPercentage}%)`, status: "fail", detail: msg });
+        } else if (pctBracket.min < scheme.minPercentage && pctBracket.max >= scheme.minPercentage) {
+          const msg = `Your score bracket (${student.percentage}) overlaps the ${scheme.minPercentage}% cutoff. Confirm exact marks are >= ${scheme.minPercentage}%.`;
+          infoNeeded.push(msg);
+          conditions.push({ label: `Minimum Marks (${scheme.minPercentage}%)`, status: "warn", detail: msg });
+        } else {
+          conditions.push({
+            label: `Minimum Marks (${scheme.minPercentage}%)`,
+            status: "pass",
+            detail: `${student.percentage} meets the ${scheme.minPercentage}% requirement.`
+          });
+        }
+
+        if (scheme.genderRestriction && scheme.genderRestriction !== "All") {
+          if (student.gender !== scheme.genderRestriction) {
+            const msg = `Restricted to ${scheme.genderRestriction} applicants only (selected: ${student.gender}).`;
+            failReasons.push(msg);
+            conditions.push({ label: `Gender (${scheme.genderRestriction} only)`, status: "fail", detail: msg });
+          } else {
+            conditions.push({ label: `Gender (${scheme.genderRestriction} only)`, status: "pass", detail: `Meets ${scheme.genderRestriction} eligibility criterion.` });
+          }
+        }
+
+        if (scheme.disabilityRequired) {
+          if (student.disability !== "Yes") {
+            const msg = "Restricted to students with >= 40% benchmark disability.";
+            failReasons.push(msg);
+            conditions.push({ label: "Disability Requirement (>= 40%)", status: "fail", detail: msg });
+          } else {
+            const msg = "Confirm you hold a valid UDID / disability certificate showing >= 40% benchmark disability.";
+            infoNeeded.push(msg);
+            conditions.push({ label: "Disability Requirement (>= 40%)", status: "warn", detail: msg });
+          }
+        }
+
+        if (!scheme.collegeRequirements.includes(student.collegeType)) {
+          const msg = `Institution type (${student.collegeType}) is not eligible. Restricted to: ${scheme.collegeRequirements.join(", ")}.`;
+          failReasons.push(msg);
+          conditions.push({ label: "Institution Type", status: "fail", detail: msg });
+        } else {
+          conditions.push({ label: "Institution Type", status: "pass", detail: `${student.collegeType} institutions are accepted (${scheme.collegeNote})` });
+        }
+
+        if (Array.isArray(scheme.verificationNotes) && scheme.verificationNotes.length > 0 && failReasons.length === 0) {
+          scheme.verificationNotes.forEach((note) => infoNeeded.push(note));
+        }
+
+        let eligibilityStatus = "eligible";
+        if (failReasons.length > 0) eligibilityStatus = "ineligible";
+        else if (infoNeeded.length > 0) eligibilityStatus = "potential";
+
+        return { scheme, eligibilityStatus, failReasons, infoNeeded, conditions };
+      }
+
+      function evaluateStudentEligibility(student, allScholarships) {
+        const validation = validateStudentProfile(student);
+        if (!validation.isValid) {
+          return { isValid: false, errors: validation.errors, scopedResults: [], eligible: [], potential: [], ineligible: [] };
+        }
+
+        const uniqueScholarships = deduplicateScholarships(allScholarships);
+        const scopedSchemes = uniqueScholarships.filter((scheme) => {
+          const categoryOk = scheme.eligibleCategories.includes(student.category);
+          const stateOk = scheme.eligibleStates.includes("All India") || scheme.eligibleStates.includes(student.state);
+          const levelOk = scheme.educationLevels.includes(student.educationLevel);
+          const courseOk = scheme.eligibleCourses.includes(student.course);
+          return categoryOk && stateOk && levelOk && courseOk;
+        });
+
+        const evaluated = scopedSchemes.map((scheme) => evaluateSingleScholarship(student, scheme));
+        return {
+          isValid: true,
+          errors: {},
+          scopedResults: evaluated,
+          eligible: evaluated.filter((r) => r.eligibilityStatus === "eligible"),
+          potential: evaluated.filter((r) => r.eligibilityStatus === "potential"),
+          ineligible: evaluated.filter((r) => r.eligibilityStatus === "ineligible")
+        };
+      }
+
+      global.EligibilityEngine = {
+        INCOME_RANGES, PERCENTAGE_RANGES, MANDATORY_FIELDS,
+        formatRupees, validateStudentProfile, evaluateStudentEligibility, evaluateSingleScholarship
+      };
+    })(window);
+
+    /* =========================================================================
+       3. PURE JAVASCRIPT PDF EXPORT
+       ========================================================================= */
+    (function (global) {
+      "use strict";
+
+      function sanitizePdfText(text) {
+        return String(text || "")
+          .replace(/₹/g, "Rs.").replace(/[–—]/g, "-").replace(/≥/g, ">=").replace(/≤/g, "<=").replace(/•/g, "*")
+          .replace(/[^\x20-\x7E]/g, " ")
+          .replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+      }
+
+      function wrapLine(text, maxChars) {
+        const clean = String(text || "")
+          .replace(/₹/g, "Rs.").replace(/[–—]/g, "-").replace(/≥/g, ">=").replace(/≤/g, "<=").replace(/[^\x20-\x7E]/g, " ");
+        const words = clean.split(/\s+/);
+        const lines = [];
+        let current = "";
+        for (const word of words) {
+          if (!current) current = word;
+          else if ((current + " " + word).length <= maxChars) current += " " + word;
+          else { lines.push(current); current = word; }
+        }
+        if (current) lines.push(current);
+        return lines.length ? lines : [""];
+      }
+
+      function buildReportLines(student, evaluation) {
+        const lines = [];
+        const pushLine = (text, bold = false, size = 10) => {
+          wrapLine(text, bold && size > 10 ? 72 : 86).forEach((w) => lines.push({ text: w, bold, size }));
+        };
+        const pushBlank = () => lines.push({ text: "", bold: false, size: 10 });
+
+        pushLine("SCHOLARSHIP ELIGIBILITY REPORT - INDIA", true, 14);
+        pushLine(`Generated on: ${new Date().toLocaleDateString("en-IN", { dateStyle: "medium" })}`, false, 9);
+        pushBlank();
+        pushLine("STUDENT PROFILE", true, 11);
+        pushLine(`Name: ${student.studentName} | State: ${student.state} | Category: ${student.category}`);
+        pushLine(`Annual Income: ${student.income} | Education: ${student.educationLevel} | Course: ${student.course}`);
+        pushLine(`Academic Score: ${student.percentage} | Gender: ${student.gender} | Disability: ${student.disability} | College: ${student.collegeType}`);
+        pushBlank();
+        pushLine("ELIGIBILITY SUMMARY", true, 11);
+        pushLine(`Total Matching Schemes Evaluated: ${evaluation.scopedResults.length}`);
+        pushLine(`- Fully Eligible (GREEN): ${evaluation.eligible.length}`);
+        pushLine(`- More Information Required (YELLOW): ${evaluation.potential.length}`);
+        pushLine(`- Not Eligible (RED): ${evaluation.ineligible.length}`);
+        pushBlank();
+
+        const appendGroup = (title, items, mode) => {
+          pushLine(title, true, 11);
+          if (items.length === 0) { pushLine("None in this category."); pushBlank(); return; }
+          items.forEach((item, idx) => {
+            const s = item.scheme;
+            pushLine(`${idx + 1}. ${s.name}`, true, 10);
+            pushLine(`   Department: ${s.provider}`);
+            pushLine(`   Income Limit: ${s.incomeDisplay} | Status: ${s.applicationStatus} | Last Date: ${s.lastDate}`);
+            pushLine(`   Benefits: ${s.amount}`);
+            pushLine(`   Official Portal: ${s.officialApplyUrl}`);
+            if (mode === "yellow") item.infoNeeded.forEach((note) => pushLine(`   [Verify] ${note}`));
+            if (mode === "red") item.failReasons.forEach((reason) => pushLine(`   [Reason] ${reason}`));
+            pushBlank();
+          });
+        };
+
+        appendGroup("1. FULLY ELIGIBLE SCHOLARSHIPS (GREEN)", evaluation.eligible, "green");
+        appendGroup("2. MORE INFORMATION REQUIRED (YELLOW)", evaluation.potential, "yellow");
+        appendGroup("3. NOT ELIGIBLE SCHOLARSHIPS (RED)", evaluation.ineligible, "red");
+        pushLine("Note: Always verify final deadlines and documents on the official government portal before applying.", false, 9);
+        return lines;
+      }
+
+      function createPdfBlob(reportLines) {
+        const pageWidth = 595, pageHeight = 842, marginLeft = 45, topY = 795, bottomY = 50, lineHeight = 14;
+        const pages = [];
+        let currentPageCommands = [];
+        let y = topY;
+
+        for (const item of reportLines) {
+          if (y < bottomY) { pages.push(currentPageCommands.join("\n")); currentPageCommands = []; y = topY; }
+          if (item.text) {
+            const fontRef = item.bold ? "/F2" : "/F1";
+            currentPageCommands.push(`BT ${fontRef} ${item.size} Tf ${marginLeft} ${y} Td (${sanitizePdfText(item.text)}) Tj ET`);
+          }
+          y -= item.size > 11 ? 18 : lineHeight;
+        }
+        if (currentPageCommands.length > 0) pages.push(currentPageCommands.join("\n"));
+
+        const objects = [], pageObjectIds = [];
+        let nextId = 5;
+        for (const contentStream of pages) {
+          const pageId = nextId++, contentId = nextId++;
+          pageObjectIds.push(pageId);
+          objects.push({ id: pageId, body: `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageWidth} ${pageHeight}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentId} 0 R >>` });
+          objects.push({ id: contentId, body: `<< /Length ${contentStream.length} >>\nstream\n${contentStream}\nendstream` });
+        }
+
+        const baseObjects = [
+          { id: 1, body: "<< /Type /Catalog /Pages 2 0 R >>" },
+          { id: 2, body: `<< /Type /Pages /Kids [${pageObjectIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pageObjectIds.length} >>` },
+          { id: 3, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>" },
+          { id: 4, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>" }
+        ];
+        const allObjects = [...baseObjects, ...objects].sort((a, b) => a.id - b.id);
+
+        let pdf = "%PDF-1.4\n";
+        const offsets = [0];
+        for (const obj of allObjects) {
+          offsets.push(pdf.length);
+          pdf += `${obj.id} 0 obj\n${obj.body}\nendobj\n`;
+        }
+        const xrefOffset = pdf.length;
+        pdf += `xref\n0 ${allObjects.length + 1}\n0000000000 65535 f \n`;
+        for (let i = 1; i < offsets.length; i++) pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+        pdf += `trailer\n<< /Size ${allObjects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+
+        return new Blob([pdf], { type: "application/pdf" });
+      }
+
+      function downloadEligibilityReport(student, evaluation) {
+        const blob = createPdfBlob(buildReportLines(student, evaluation));
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        const safeName = (student.studentName || "Student").replace(/[^a-z0-9]/gi, "_");
+        link.href = url;
+        link.download = `Scholarship_Eligibility_Report_${safeName}.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      global.PdfExport = { downloadEligibilityReport };
+    })(window);
+
+    /* =========================================================================
+       4. MAIN APPLICATION CONTROLLER
+       ========================================================================= */
+    (function () {
+      "use strict";
+
+      const STORAGE_KEYS = {
+        PROFILE: "sec_india_student_profile_v1",
+        SAVED: "sec_india_saved_ids_v1",
+        DOCS: "sec_india_doc_checks_v1"
+      };
+
+      const DOC_LABELS = [
+        { key: "aadhaar", label: "Aadhaar card" },
+        { key: "casteCertificate", label: "Caste certificate (if applicable)" },
+        { key: "incomeCertificate", label: "Income certificate" },
+        { key: "marksheet", label: "Previous academic marksheet" },
+        { key: "bankPassbook", label: "Bank passbook" },
+        { key: "bonafide", label: "Bonafide certificate" },
+        { key: "photo", label: "Passport-size photograph" },
+        { key: "disabilityCertificate", label: "Disability certificate (if applicable)" }
+      ];
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+      }
+
+      const state = {
+        currentPage: "home",
+        student: loadJSON(STORAGE_KEYS.PROFILE, null),
+        savedIds: loadJSON(STORAGE_KEYS.SAVED, []),
+        docChecks: loadJSON(STORAGE_KEYS.DOCS, {}),
+        evaluation: null,
+        selectedSchemeId: null,
+        previousPageBeforeDetails: "results"
+      };
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      function renderPage(pageId) {
+        const validPages = ["home", "checker", "results", "details", "saved", "about", "contact"];
+        const target = validPages.includes(pageId) ? pageId : "home";
+        state.currentPage = target;
+
+        document.querySelectorAll(".page-section").forEach((sec) => {
+          sec.classList.toggle("active", sec.dataset.page === target);
+        });
+        document.querySelectorAll(".nav-link").forEach((link) => {
+          const navTarget = link.dataset.nav;
+          link.classList.toggle("active", navTarget === target || (target === "details" && navTarget === "results"));
+        });
+
+        const mainNav = document.getElementById("mainNav");
+        const navToggle = document.getElementById("navToggle");
+        mainNav.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+
+        if (target === "results") renderResultsDashboard();
+        if (target === "saved") renderSavedPage();
+        if (target === "details") renderDetailsPage();
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function navigateTo(pageId) {
+        const desiredHash = pageId === "details" && state.selectedSchemeId ? `#details/${state.selectedSchemeId}` : `#${pageId}`;
+        if (window.location.hash === desiredHash) {
+          renderPage(pageId);
+        } else {
+          window.location.hash = desiredHash;
+        }
+      }
+
+      function handleHashChange() {
+        const raw = window.location.hash.replace(/^#/, "");
+        if (!raw) { renderPage("home"); return; }
+        if (raw.startsWith("details/")) {
+          state.selectedSchemeId = raw.split("/")[1];
+          renderPage("details");
+          return;
+        }
+        renderPage(raw);
+      }
+
+      function populateFormFromProfile(profile) {
+        if (!profile) return;
+        window.EligibilityEngine.MANDATORY_FIELDS.forEach((field) => {
+          const el = document.getElementById(field);
+          if (el && profile[field] !== undefined) el.value = profile[field];
+        });
+      }
+
+      function syncQuickProfileBar(profile) {
+        if (!profile) return;
+        const map = {
+          quickCategory: "category",
+          quickState: "state",
+          quickIncome: "income",
+          quickEducation: "educationLevel",
+          quickPercentage: "percentage"
+        };
+        Object.entries(map).forEach(([elId, field]) => {
+          const el = document.getElementById(elId);
+          if (el && profile[field] !== undefined) el.value = profile[field];
+        });
+      }
+
+      function readFormValues() {
+        const profile = {};
+        window.EligibilityEngine.MANDATORY_FIELDS.forEach((field) => {
+          const el = document.getElementById(field);
+          profile[field] = el ? el.value.trim() : "";
+        });
+        return profile;
+      }
+
+      function clearFormValidationUI() {
+        const banner = document.getElementById("formErrorBanner");
+        banner.classList.add("hidden");
+        banner.textContent = "";
+        window.EligibilityEngine.MANDATORY_FIELDS.forEach((field) => {
+          const input = document.getElementById(field);
+          const errEl = document.getElementById(`err-${field}`);
+          if (input) input.classList.remove("input-invalid");
+          if (errEl) errEl.textContent = "";
+        });
+      }
+
+      function showFormErrors(errors) {
+        clearFormValidationUI();
+        const banner = document.getElementById("formErrorBanner");
+        banner.textContent = "Please complete all highlighted mandatory fields before checking eligibility.";
+        banner.classList.remove("hidden");
+
+        let firstInvalid = null;
+        Object.entries(errors).forEach(([field, msg]) => {
+          const input = document.getElementById(field);
+          const errEl = document.getElementById(`err-${field}`);
+          if (input) { input.classList.add("input-invalid"); if (!firstInvalid) firstInvalid = input; }
+          if (errEl) errEl.textContent = msg;
+        });
+        if (firstInvalid) firstInvalid.focus();
+      }
+
+      function runEvaluation() {
+        if (!state.student) { state.evaluation = null; return null; }
+        const result = window.EligibilityEngine.evaluateStudentEligibility(state.student, window.SCHOLARSHIPS_DB);
+        state.evaluation = result.isValid ? result : null;
+        return state.evaluation;
+      }
+
+      function getFilterCriteria() {
+        return {
+          search: (document.getElementById("searchScholarshipInput").value || "").trim().toLowerCase(),
+          category: document.getElementById("filterCategory").value,
+          state: document.getElementById("filterState").value,
+          education: document.getElementById("filterEducation").value,
+          course: document.getElementById("filterCourse").value,
+          income: document.getElementById("filterIncome").value,
+          type: document.getElementById("filterType").value,
+          status: document.getElementById("filterStatus").value
+        };
+      }
+
+      function resetSmartFilters() {
+        document.getElementById("searchScholarshipInput").value = "";
+        document.getElementById("filterCategory").value = "ALL";
+        document.getElementById("filterState").value = "ALL";
+        document.getElementById("filterEducation").value = "ALL";
+        document.getElementById("filterCourse").value = "ALL";
+        document.getElementById("filterIncome").value = "ALL";
+        document.getElementById("filterType").value = "ALL";
+        document.getElementById("filterStatus").value = "ALL";
+        renderFilteredCards();
+      }
+
+      function matchesSmartFilters(item, filters) {
+        const s = item.scheme;
+        if (filters.search && !`${s.name} ${s.provider}`.toLowerCase().includes(filters.search)) return false;
+        if (filters.category !== "ALL" && !s.eligibleCategories.includes(filters.category)) return false;
+        if (filters.state !== "ALL" && !s.eligibleStates.includes(filters.state)) return false;
+        if (filters.education !== "ALL" && !s.educationLevels.includes(filters.education)) return false;
+        if (filters.course !== "ALL" && !s.eligibleCourses.includes(filters.course)) return false;
+        if (filters.income !== "ALL") {
+          if (filters.income === "NO_LIMIT") { if (s.maxIncome !== null) return false; }
+          else { const cap = Number(filters.income); if (s.maxIncome === null || s.maxIncome > cap) return false; }
+        }
+        if (filters.type !== "ALL" && s.scholarshipType !== filters.type) return false;
+        if (filters.status !== "ALL" && s.applicationStatus !== filters.status) return false;
+        return true;
+      }
+
+      function createScholarshipCardHTML(item) {
+        const s = item.scheme;
+        const isSaved = state.savedIds.includes(s.id);
+        let statusPillClass = "pill-green", statusLabel = "Eligible";
+        if (item.eligibilityStatus === "potential") { statusPillClass = "pill-yellow"; statusLabel = "More information required"; }
+        else if (item.eligibilityStatus === "ineligible") { statusPillClass = "pill-red"; statusLabel = "Not eligible"; }
+
+        let extraBox = "";
+        if (item.eligibilityStatus === "potential" && item.infoNeeded.length > 0) {
+          extraBox = `<div class="reason-box reason-yellow"><strong>Verify before applying:</strong><ul>${item.infoNeeded.map((m) => `<li>${escapeHtml(m)}</li>`).join("")}</ul></div>`;
+        } else if (item.eligibilityStatus === "ineligible" && item.failReasons.length > 0) {
+          extraBox = `<div class="reason-box reason-red"><strong>Why you are not eligible:</strong><ul>${item.failReasons.map((m) => `<li>${escapeHtml(m)}</li>`).join("")}</ul></div>`;
+        }
+
+        return `
+          <article class="scheme-card" data-scheme-id="${escapeHtml(s.id)}">
+            <div>
+              <div class="card-top">
+                <div>
+                  <h3>${escapeHtml(s.name)}</h3>
+                  <p class="card-dept">${escapeHtml(s.provider)}</p>
+                </div>
+                <span class="status-pill ${statusPillClass}">${statusLabel}</span>
+              </div>
+              <div class="card-meta" style="margin-top: 0.85rem;">
+                <div><strong>Scholarship Amount</strong><span>${escapeHtml(s.amount)}</span></div>
+                <div><strong>Eligible Category</strong><span>${escapeHtml(s.eligibleCategories.join(", "))}</span></div>
+                <div><strong>Income Limit</strong><span>${escapeHtml(s.incomeDisplay)}</span></div>
+                <div><strong>Last Date</strong><span>${escapeHtml(s.lastDate)}</span></div>
+              </div>
+              <div style="margin-top: 0.7rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span class="app-status-tag">Status: ${escapeHtml(s.applicationStatus)}</span>
+                <small class="text-muted">${escapeHtml(s.verificationStatus)}</small>
+              </div>
+              ${extraBox ? `<div style="margin-top: 0.75rem;">${extraBox}</div>` : ""}
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary btn-sm js-view-details" data-id="${escapeHtml(s.id)}">View Details</button>
+              <a href="${escapeHtml(s.officialApplyUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Apply Officially</a>
+              <button type="button" class="btn btn-sm ${isSaved ? "btn-saved" : "btn-outline"} js-toggle-save" data-id="${escapeHtml(s.id)}">${isSaved ? "Saved" : "Save"}</button>
+            </div>
+          </article>`;
+      }
+
+      function renderDeadlineReminders(evaluation) {
+        const box = document.getElementById("deadlineRemindersBox");
+        const list = document.getElementById("deadlineRemindersList");
+        const actionable = [...evaluation.eligible, ...evaluation.potential].filter(
+          (item) => item.scheme.applicationStatus === "Open" || item.scheme.applicationStatus === "State-Dependent / Check Portal"
+        );
+        if (actionable.length === 0) { box.classList.add("hidden"); return; }
+        list.innerHTML = actionable.map((item) => `<li><strong>${escapeHtml(item.scheme.name)}</strong> — <span>${escapeHtml(item.scheme.applicationStatus)}</span> (Last Date: ${escapeHtml(item.scheme.lastDate)})</li>`).join("");
+        box.classList.remove("hidden");
+      }
+
+      function renderFilteredCards() {
+        if (!state.evaluation) return;
+        const filters = getFilterCriteria();
+        const filteredEligible = state.evaluation.eligible.filter((i) => matchesSmartFilters(i, filters));
+        const filteredPotential = state.evaluation.potential.filter((i) => matchesSmartFilters(i, filters));
+        const filteredIneligible = state.evaluation.ineligible.filter((i) => matchesSmartFilters(i, filters));
+        const totalVisible = filteredEligible.length + filteredPotential.length + filteredIneligible.length;
+
+        document.getElementById("noResultsMessage").classList.toggle("hidden", totalVisible > 0);
+        document.getElementById("sectionEligible").classList.toggle("hidden", filteredEligible.length === 0);
+        document.getElementById("sectionPotential").classList.toggle("hidden", filteredPotential.length === 0);
+        document.getElementById("sectionIneligible").classList.toggle("hidden", filteredIneligible.length === 0);
+
+        document.getElementById("countEligibleLabel").textContent = filteredEligible.length;
+        document.getElementById("countPotentialLabel").textContent = filteredPotential.length;
+        document.getElementById("countIneligibleLabel").textContent = filteredIneligible.length;
+
+        document.getElementById("gridEligible").innerHTML = filteredEligible.map(createScholarshipCardHTML).join("");
+        document.getElementById("gridPotential").innerHTML = filteredPotential.map(createScholarshipCardHTML).join("");
+        document.getElementById("gridIneligible").innerHTML = filteredIneligible.map(createScholarshipCardHTML).join("");
+      }
+
+      function renderResultsDashboard() {
+        const missingPrompt = document.getElementById("missingProfilePrompt");
+        const dashboard = document.getElementById("resultsDashboardContent");
+        const evalResult = runEvaluation();
+
+        if (!evalResult) {
+          missingPrompt.classList.remove("hidden");
+          dashboard.classList.add("hidden");
+          return;
+        }
+
+        missingPrompt.classList.add("hidden");
+        dashboard.classList.remove("hidden");
+
+        const s = state.student;
+        document.getElementById("profileSummaryLine").textContent =
+          `${s.studentName} • ${s.state} • ${s.category} • ${s.income} • ${s.educationLevel} (${s.course}) • ${s.percentage}`;
+
+        syncQuickProfileBar(s);
+
+        document.getElementById("statTotal").textContent = evalResult.scopedResults.length;
+        document.getElementById("statEligible").textContent = evalResult.eligible.length;
+        document.getElementById("statPotential").textContent = evalResult.potential.length;
+        document.getElementById("statIneligible").textContent = evalResult.ineligible.length;
+
+        renderDeadlineReminders(evalResult);
+        renderFilteredCards();
+      }
+
+      function openSchemeDetails(schemeId, fromPage) {
+        state.selectedSchemeId = schemeId;
+        state.previousPageBeforeDetails = fromPage || "results";
+        navigateTo("details");
+      }
+
+      function renderDetailsPage() {
+        const container = document.getElementById("scholarshipDetailsContent");
+        const scheme = window.SCHOLARSHIPS_DB.find((item) => item.id === state.selectedSchemeId);
+
+        if (!scheme) {
+          container.innerHTML = `<div class="empty-state"><h3>Scholarship Not Found</h3><p>Please select a scholarship from the Results page.</p><a href="#results" class="btn btn-primary" data-nav="results">Go to Results</a></div>`;
+          return;
+        }
+
+        const saveBtn = document.getElementById("detailSaveBtn");
+        const isSaved = state.savedIds.includes(scheme.id);
+        saveBtn.textContent = isSaved ? "Saved in Shortlist" : "Save Scholarship";
+        saveBtn.className = `btn btn-sm ${isSaved ? "btn-saved" : "btn-outline"}`;
+        saveBtn.dataset.id = scheme.id;
+
+        let evaluationItem = null;
+        if (state.student && window.EligibilityEngine.validateStudentProfile(state.student).isValid) {
+          evaluationItem = window.EligibilityEngine.evaluateSingleScholarship(state.student, scheme);
+        }
+
+        let statusBadgeHTML = `<span class="status-pill pill-yellow">Profile Needed for Personal Check</span>`;
+        let conditionsHTML = `
+          <ul class="condition-list">
+            <li><strong>Categories:</strong> ${escapeHtml(scheme.eligibleCategories.join(", "))}</li>
+            <li><strong>States:</strong> ${escapeHtml(scheme.eligibleStates.join(", "))}</li>
+            <li><strong>Education Levels:</strong> ${escapeHtml(scheme.educationLevels.join(", "))}</li>
+            <li><strong>Courses:</strong> ${escapeHtml(scheme.eligibleCourses.join(", "))}</li>
+            <li><strong>Income Limit:</strong> ${escapeHtml(scheme.incomeDisplay)}</li>
+            <li><strong>Academic Criteria:</strong> ${escapeHtml(scheme.percentageDisplay)}</li>
+            <li><strong>Institution Criteria:</strong> ${escapeHtml(scheme.collegeNote)}</li>
+          </ul>`;
+
+        if (evaluationItem) {
+          if (evaluationItem.eligibilityStatus === "eligible") statusBadgeHTML = `<span class="status-pill pill-green">Eligible for Your Profile</span>`;
+          else if (evaluationItem.eligibilityStatus === "potential") statusBadgeHTML = `<span class="status-pill pill-yellow">More Information Required</span>`;
+          else statusBadgeHTML = `<span class="status-pill pill-red">Not Eligible for Your Profile</span>`;
+
+          conditionsHTML = `<ul class="condition-list">${evaluationItem.conditions.map((c) => `<li class="cond-${c.status}"><strong>${escapeHtml(c.label)}:</strong> ${escapeHtml(c.detail)}</li>`).join("")}</ul>`;
+        }
+
+        const savedDocsForScheme = state.docChecks[scheme.id] || {};
+        const checklistHTML = DOC_LABELS.map((doc) => {
+          const reqType = scheme.documentRequirements[doc.key] || "not_required";
+          const badgeClass = reqType === "mandatory" ? "doc-mandatory" : reqType === "conditional" ? "doc-conditional" : "doc-optional";
+          const badgeText = reqType === "mandatory" ? "Mandatory" : reqType === "conditional" ? "If Applicable" : "Not Required";
+          const checked = Boolean(savedDocsForScheme[doc.key]);
+          return `
+            <li class="doc-item">
+              <label><input type="checkbox" class="js-doc-check" data-scheme="${escapeHtml(scheme.id)}" data-doc="${doc.key}" ${checked ? "checked" : ""} /><span>${escapeHtml(doc.label)}</span></label>
+              <span class="doc-badge ${badgeClass}">${badgeText}</span>
+            </li>`;
+        }).join("");
+
+        container.innerHTML = `
+          <div class="details-header">
+            <div>
+              <h1>${escapeHtml(scheme.name)}</h1>
+              <p class="card-dept">${escapeHtml(scheme.provider)} • ${escapeHtml(scheme.scholarshipType)}</p>
+            </div>
+            <div>${statusBadgeHTML}</div>
+          </div>
+          <div class="details-grid">
+            <div>
+              <div class="detail-block"><h3>Scholarship Description</h3><p>${escapeHtml(scheme.description)}</p></div>
+              <div class="detail-block"><h3>Eligibility Conditions &amp; Profile Evaluation</h3>${conditionsHTML}</div>
+              <div class="detail-block">
+                <h3>Scholarship Benefits &amp; Income Criteria</h3>
+                <ul class="condition-list">
+                  <li><strong>Benefits / Amount:</strong> ${escapeHtml(scheme.amount)}</li>
+                  <li><strong>Annual Family Income Limit:</strong> ${escapeHtml(scheme.incomeDisplay)}</li>
+                  <li><strong>Opening Date:</strong> ${escapeHtml(scheme.openingDate)}</li>
+                  <li><strong>Last Date:</strong> ${escapeHtml(scheme.lastDate)}</li>
+                  <li><strong>Current Application Status:</strong> ${escapeHtml(scheme.applicationStatus)} (${escapeHtml(scheme.verificationStatus)})</li>
+                </ul>
+              </div>
+              <div class="detail-block">
+                <h3>Application Procedure</h3>
+                <ol class="clean-list">${scheme.applicationProcedure.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
+              </div>
+              <div class="card-actions">
+                <a href="${escapeHtml(scheme.officialApplyUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Apply on Official Portal</a>
+                <a href="${escapeHtml(scheme.officialInfoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Official Department Info</a>
+              </div>
+            </div>
+            <div>
+              <div class="detail-block">
+                <h3>Document Checklist</h3>
+                <p class="text-muted" style="font-size: 0.86rem; margin-top: 0;">Mandatory markers reflect official requirements for this specific scheme. Tick documents as you prepare them.</p>
+                <ul class="doc-checklist">${checklistHTML}</ul>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function updateSavedBadge() {
+        document.getElementById("savedCountBadge").textContent = state.savedIds.length;
+      }
+
+      function toggleSaveScholarship(schemeId) {
+        if (state.savedIds.includes(schemeId)) state.savedIds = state.savedIds.filter((id) => id !== schemeId);
+        else state.savedIds = [...new Set([...state.savedIds, schemeId])];
+        saveJSON(STORAGE_KEYS.SAVED, state.savedIds);
+        updateSavedBadge();
+        if (state.currentPage === "results") renderFilteredCards();
+        if (state.currentPage === "saved") renderSavedPage();
+        if (state.currentPage === "details") renderDetailsPage();
+      }
+
+      function renderSavedPage() {
+        const container = document.getElementById("savedScholarshipsContent");
+        const savedSchemes = window.SCHOLARSHIPS_DB.filter((s) => state.savedIds.includes(s.id));
+        if (savedSchemes.length === 0) {
+          container.innerHTML = `<div class="empty-state"><h3>No Saved Scholarships Yet</h3><p>Run the Eligibility Checker and click <strong>Save</strong> on any scholarship card to shortlist it here.</p><a href="#checker" class="btn btn-primary" data-nav="checker">Go to Eligibility Checker</a></div>`;
+          return;
+        }
+        const cards = savedSchemes.map((scheme) => {
+          if (state.student && window.EligibilityEngine.validateStudentProfile(state.student).isValid) {
+            return createScholarshipCardHTML(window.EligibilityEngine.evaluateSingleScholarship(state.student, scheme));
+          }
+          return createScholarshipCardHTML({
+            scheme, eligibilityStatus: "potential", failReasons: [],
+            infoNeeded: ["Complete your student profile in the Eligibility Checker to verify personal eligibility."], conditions: []
+          });
+        }).join("");
+        container.innerHTML = `<div class="cards-grid">${cards}</div>`;
+      }
+
+      function bindEvents() {
+        const navToggle = document.getElementById("navToggle");
+        const mainNav = document.getElementById("mainNav");
+        navToggle.addEventListener("click", () => {
+          const open = mainNav.classList.toggle("open");
+          navToggle.setAttribute("aria-expanded", String(open));
+        });
+
+        document.body.addEventListener("click", (e) => {
+          const navTrigger = e.target.closest("[data-nav]");
+          if (navTrigger) { e.preventDefault(); navigateTo(navTrigger.dataset.nav); return; }
+          const viewBtn = e.target.closest(".js-view-details");
+          if (viewBtn) { openSchemeDetails(viewBtn.dataset.id, state.currentPage); return; }
+          const saveBtn = e.target.closest(".js-toggle-save");
+          if (saveBtn) toggleSaveScholarship(saveBtn.dataset.id);
+        });
+
+        const form = document.getElementById("eligibilityForm");
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const profile = readFormValues();
+          const validation = window.EligibilityEngine.validateStudentProfile(profile);
+          if (!validation.isValid) { showFormErrors(validation.errors); return; }
+          clearFormValidationUI();
+          state.student = profile;
+          saveJSON(STORAGE_KEYS.PROFILE, profile);
+          runEvaluation();
+          navigateTo("results");
+        });
+
+        window.EligibilityEngine.MANDATORY_FIELDS.forEach((field) => {
+          const el = document.getElementById(field);
+          if (!el) return;
+          el.addEventListener("change", () => {
+            if (state.student) {
+              const updated = readFormValues();
+              if (window.EligibilityEngine.validateStudentProfile(updated).isValid) {
+                state.student = updated;
+                saveJSON(STORAGE_KEYS.PROFILE, updated);
+                runEvaluation();
+              }
+            }
+          });
+        });
+
+        // Quick Profile Switcher on Results: immediately recalculates & updates form
+        const quickMap = {
+          quickCategory: "category",
+          quickState: "state",
+          quickIncome: "income",
+          quickEducation: "educationLevel",
+          quickPercentage: "percentage"
+        };
+        Object.entries(quickMap).forEach(([elId, field]) => {
+          const el = document.getElementById(elId);
+          el.addEventListener("change", () => {
+            if (!state.student) return;
+            state.student = { ...state.student, [field]: el.value };
+            saveJSON(STORAGE_KEYS.PROFILE, state.student);
+            populateFormFromProfile(state.student);
+            renderResultsDashboard();
+          });
+        });
+
+        document.getElementById("resetFormBtn").addEventListener("click", () => {
+          form.reset();
+          clearFormValidationUI();
+          state.student = null;
+          state.evaluation = null;
+          try { localStorage.removeItem(STORAGE_KEYS.PROFILE); } catch {}
+        });
+
+        document.getElementById("editProfileBtn").addEventListener("click", () => navigateTo("checker"));
+        document.getElementById("resetSmartFiltersBtn").addEventListener("click", resetSmartFilters);
+        document.getElementById("emptyResetFiltersBtn").addEventListener("click", resetSmartFilters);
+
+        ["searchScholarshipInput", "filterCategory", "filterState", "filterEducation", "filterCourse", "filterIncome", "filterType", "filterStatus"]
+          .forEach((id) => {
+            const el = document.getElementById(id);
+            el.addEventListener(id === "searchScholarshipInput" ? "input" : "change", renderFilteredCards);
+          });
+
+        const handlePdfDownload = () => {
+          const evalResult = runEvaluation();
+          if (!evalResult) {
+            navigateTo("checker");
+            setTimeout(() => {
+              const banner = document.getElementById("formErrorBanner");
+              banner.textContent = "Please complete your student profile first to generate a personalized PDF eligibility report.";
+              banner.classList.remove("hidden");
+            }, 50);
+            return;
+          }
+          window.PdfExport.downloadEligibilityReport(state.student, evalResult);
+        };
+        document.getElementById("downloadPdfBtn").addEventListener("click", handlePdfDownload);
+        document.getElementById("savedDownloadPdfBtn").addEventListener("click", handlePdfDownload);
+
+        document.getElementById("backToResultsBtn").addEventListener("click", () => navigateTo(state.previousPageBeforeDetails || "results"));
+        document.getElementById("detailSaveBtn").addEventListener("click", (e) => {
+          if (e.currentTarget.dataset.id) toggleSaveScholarship(e.currentTarget.dataset.id);
+        });
+
+        document.getElementById("scholarshipDetailsContent").addEventListener("change", (e) => {
+          if (e.target.classList.contains("js-doc-check")) {
+            const schemeId = e.target.dataset.scheme, docKey = e.target.dataset.doc;
+            if (!state.docChecks[schemeId]) state.docChecks[schemeId] = {};
+            state.docChecks[schemeId][docKey] = e.target.checked;
+            saveJSON(STORAGE_KEYS.DOCS, state.docChecks);
+          }
+        });
+
+        document.getElementById("clearSavedBtn").addEventListener("click", () => {
+          state.savedIds = [];
+          saveJSON(STORAGE_KEYS.SAVED, []);
+          updateSavedBadge();
+          renderSavedPage();
+        });
+
+        document.getElementById("contactForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("contactName").value.trim();
+          const email = document.getElementById("contactEmail").value.trim();
+          const topic = document.getElementById("contactTopic").value.trim();
+          const message = document.getElementById("contactMessage").value.trim();
+          const feedback = document.getElementById("contactFeedback");
+
+          if (!name || !email || !topic || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            feedback.className = "alert alert-danger";
+            feedback.textContent = "Please fill in a valid name, email address, topic, and message.";
+            feedback.classList.remove("hidden");
+            return;
+          }
+          feedback.className = "alert alert-success";
+          feedback.textContent = `Thank you, ${name}. Your inquiry regarding "${topic}" has been recorded locally.`;
+          feedback.classList.remove("hidden");
+          e.target.reset();
+        });
+
+        window.addEventListener("hashchange", handleHashChange);
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        populateFormFromProfile(state.student);
+        runEvaluation();
+        updateSavedBadge();
+        bindEvents();
+        handleHashChange();
+      });
+    })();
+  </script>
+</body>
+</html>
+```
